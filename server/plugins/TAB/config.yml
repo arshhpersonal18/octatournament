@@ -1,0 +1,149 @@
+header-footer:
+  enabled: true
+  designs:
+    default:
+      display-condition: '%world%!=disabledworld'
+      header:
+      - '&b&l⭐ OctaDevs TOURNAMENTS ⭐'
+      - '&7━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+      - '&ePvP &7| &aBedWars &7| &dSkyWars'
+      footer:
+      - '&7━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+      - '&7Online: &a%online%&7/&a%maxplayers%'
+      - '&7Discord: &bdiscord.gg/octadevs'
+      - ''
+      - '&7TPS: %tps% &7| &7Ping: &a%ping%ms'
+tablist-name-formatting:
+  enabled: true
+  groups:
+    _DEFAULT_:
+      tabprefix: '&7'
+      tabsuffix: ''
+      customtabname: '%player%'
+    admin:
+      tabprefix: '&c&l[ADMIN] &c'
+      tabsuffix: ''
+      customtabname: '%player%'
+    mod:
+      tabprefix: '&e&l[MOD] &e'
+      tabsuffix: ''
+      customtabname: '%player%'
+    vip:
+      tabprefix: '&a&l[VIP] &a'
+      tabsuffix: ''
+      customtabname: '%player%'
+    mvp:
+      tabprefix: '&b&l[MVP] &b'
+      tabsuffix: ''
+      customtabname: '%player%'
+    owner:
+      tabprefix: '&4&l[OWNER] &4'
+      tabsuffix: ''
+      customtabname: '%player%'
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: true
+  permission-required-to-toggle: false
+  scoreboards:
+    lobby:
+      title: '&b&l⭐ OctaDevs ⭐'
+      lines:
+      - ''
+      - '&fPlayer: &b%player%'
+      - '&fRank: &a%group%'
+      - ''
+      - '&e&lSTATS'
+      - '&fKills: &c0'
+      - '&fDeaths: &c0'
+      - '&fWins: &a0'
+      - ''
+      - '&fOnline: &a%online%&7/&a100'
+      - ''
+      - '&bplay.octadevs.com'
+nametags:
+  enabled: true
+  groups:
+    _DEFAULT_:
+      tagprefix: '&7'
+      tagsuffix: ''
+    admin:
+      tagprefix: '&c&l[ADMIN] &c'
+      tagsuffix: ''
+    mod:
+      tagprefix: '&e&l[MOD] &e'
+      tagsuffix: ''
+    vip:
+      tagprefix: '&a&l[VIP] &a'
+      tagsuffix: ''
+    mvp:
+      tagprefix: '&b&l[MVP] &b'
+      tagsuffix: ''
+    owner:
+      tagprefix: '&4&l[OWNER] &4'
+      tagsuffix: ''
+bossbar:
+  enabled: true
+  toggle-command: /bossbar
+  remember-toggle-choice: false
+  hidden-by-default: false
+  bars:
+    welcome:
+      style: PROGRESS
+      color: BLUE
+      progress: '100'
+      text: '&b&l⭐ OCTA TOURNAMENT ⭐ &7| &6Prize: VIP on play.octadevs.fun'
+global-playerlist:
+  enabled: false
+  display-other-servers-in-tablist: false
+  update-latency: false
+belowname-objective:
+  enabled: true
+  fancy-value-default: '&c❤ %health%'
+  fancy-value: '&c%health%'
+  value: '%health%'
+  title: '&c❤'
+  view-distance: 10
+prevent-spectator-effect:
+  enabled: true
+per-world-playerlist:
+  enabled: false
+  allow-bypass-permission: false
+placeholders:
+  date-format: dd/MM/yyyy
+  time-format: HH:mm:ss
+  time-offset: 5.5
+  register-tab-expansion: false
+  locale: en-US
+placeholder-output-replacements: {}
+debug: false
+use-online-uuid-in-tablist: true
+permission-refresh-interval: 1000
+compensate-for-packetevents-bug: false
+assign-groups-by-permissions: false
+primary-group-finding-list:
+- Owner
+- Admin
+- Helper
+- default
+playerlist-objective:
+  enabled: true
+  value: '%ping%'
+  fancy-value: '&7Ping: %ping%'
+  title: TAB
+  render-type: INTEGER
+config-version: 7
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+proxy-support:
+  channel-name-suffix: custom
+  enabled: true
+layout:
+  enabled: false
+mysql:
+  enabled: false
+ping-spoof:
+  enabled: false
+scoreboard-teams:
+  enabled: true

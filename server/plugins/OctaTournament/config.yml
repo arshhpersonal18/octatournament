@@ -1,0 +1,149 @@
+# ============================================
+#   OCTA TOURNAMENT - Master Configuration
+# ============================================
+
+hosting:
+  deployment_type: managed
+  portable_paths: true
+
+tournament:
+  name: "OCTA TOURNAMENT"
+  max_players: 50
+  odd_player_handling: random_bye
+  maximum_byes_per_player: 1
+  countdown_seconds: 5
+  disconnect_forfeit: true
+
+rewards:
+  type: manual
+  reward_name: "VIP RANK"
+  reward_server: "play.octadevs.fun"
+  require_op_confirmation: true
+  default_status: "PENDING"
+
+worlds:
+  default_world: "world"
+
+locations:
+  lobby_spawn:
+    world: "world"
+    x: 0.5
+    y: 121.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+  npc:
+    world: "world"
+    x: 0.5
+    y: 121.0
+    z: -6.5
+    yaw: 0.0
+    pitch: 0.0
+  leaderboard_hologram:
+    world: "world"
+    x: -7.5
+    y: 124.5
+    z: -6.5
+  waiting_area:
+    world: "world"
+    x: 0.5
+    y: 121.0
+    z: -38.5
+    yaw: 0.0
+    pitch: 0.0
+  parkour_spawn:
+    world: "world"
+    x: 0.5
+    y: 125.0
+    z: 30.5
+    yaw: 0.0
+    pitch: 0.0
+  parkour_origin:
+    world: "world"
+    x: 0.5
+    y: 121.0
+    z: 42.5
+  # Base center for 4 parallel 18x18 PvP arenas (spaced +34 blocks along X)
+  pvp_arena_center:
+    world: "world"
+    x: 0.5
+    y: 121.0
+    z: -70.5
+  championship_arena_center:
+    world: "world"
+    x: 65.5
+    y: 121.0
+    z: -38.5
+  championship_spawn_1:
+    world: "world"
+    x: 56.5
+    y: 121.0
+    z: -38.5
+    yaw: -90.0
+    pitch: 0.0
+  championship_spawn_2:
+    world: "world"
+    x: 74.5
+    y: 121.0
+    z: -38.5
+    yaw: 90.0
+    pitch: 0.0
+  celebration_platform:
+    world: "world"
+    x: 65.5
+    y: 128.0
+    z: -38.5
+    yaw: 0.0
+    pitch: 0.0
+
+arenas:
+  waiting_radius: 10
+  parkour_size: 22
+  pvp_size: 18
+  pvp_arena_count: 4
+  pvp_arena_spacing: 34
+  championship_size: 25
+
+kit:
+  shield_enabled: true
+  golden_apples: 8
+  cooked_beef: 16
+  armor_protection_level: 3
+  armor_unbreaking_level: 3
+  sword_sharpness_level: 3
+  sword_unbreaking_level: 3
+
+pvp_rules:
+  natural_regeneration: true
+  allowed_commands_in_match:
+    - "/octa"
+    - "/msg"
+    - "/r"
+
+sounds:
+  countdown: "BLOCK_NOTE_BLOCK_PLING"
+  fight: "ENTITY_ENDER_DRAGON_GROWL"
+  qualify: "UI_TOAST_CHALLENGE_COMPLETE"
+  victory: "ENTITY_PLAYER_LEVELUP"
+  champion: "UI_TOAST_CHALLENGE_COMPLETE"
+  register: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  error: "ENTITY_VILLAGER_NO"
+
+holograms:
+  npc:
+    - "&b&lOCTA TOURNAMENT"
+    - "&e&lCLICK TO JOIN"
+    - "&750 PLAYER LIMIT"
+  waiting_title: "&b&lOCTA TOURNAMENT"
+  waiting_subtitle: "&e&lPLAYERS REGISTERED"
+
+messages:
+  prefix: "&b&lOCTA TOURNAMENT &8» &r"
+  already_registered: "&eYou are already registered!"
+  tournament_full: "&cThe tournament is full!"
+  registration_closed: "&cRegistration is closed!"
+  registered_success: "&aYou have registered for &b&lOCTA TOURNAMENT&a! (&e{joined}/50&a)"
+  qualify_message: "&a&lCONGRATULATIONS! &fYou have qualified for Phase 2!"
+  phase1_eliminated: "&cYou couldn't qualify for the next round. Thanks for playing!"
+  pvp_eliminated: "&cYou have been eliminated from the tournament."
+  runner_up: "&eYou finished as the runner-up! Thank you for participating in the OCTA Tournament."

@@ -1,0 +1,79 @@
+# ============================================
+#   LuckPerms Configuration
+#   OctaDevs TOURNAMENTS
+# ============================================
+
+# Server name for multi-server setups
+server: octadevs
+
+# Storage
+storage-method: h2
+data:
+  address: localhost
+  database: luckperms
+  username: root
+  password: ''
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    maximum-lifetime: 1800000
+    keepalive-time: 0
+    connection-timeout: 5000
+
+# Messaging
+messaging-service: none
+
+# General settings
+use-server-uuid-cache: false
+log-notify: true
+
+# Permission handling
+include-global: true
+include-global-world: true
+apply-global-groups: true
+apply-global-world-groups: true
+meta-formatting:
+  prefix:
+    format:
+      - "highest"
+    duplicates: first-only
+    start-spacer: ""
+    middle-spacer: " "
+    end-spacer: ""
+  suffix:
+    format:
+      - "highest"
+    duplicates: first-only
+    start-spacer: ""
+    middle-spacer: " "
+    end-spacer: ""
+
+# Defaults
+enable-ops: true
+auto-op: false
+commands-allow-op: true
+
+# Vault integration (if using Vault)
+vault-server: global
+vault-include-global: true
+vault-ignore-world: false
+vault-primary-group-overrides: {}
+vault-group-use-displaynames: true
+
+# Contexts
+disabled-contexts: []
+world-rewrite: {}
+group-weight: {}
+
+# Inheritance
+temporary-add-behaviour: reject
+primary-group-calculation: parents-by-weight
+primary-group-calculation-list: []
+
+# Extra
+prevent-primary-group-removal: false
+argument-based-command-permissions: false
+debug-logins: false
+allow-invalid-usernames: true
+skip-bulkupdate-confirmation: false
+

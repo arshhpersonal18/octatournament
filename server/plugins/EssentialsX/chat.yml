@@ -1,0 +1,16 @@
+# ============================================
+#  EssentialsX Chat Configuration
+#  OctaDevs TOURNAMENTS
+# ============================================
+
+# Chat formatting with group prefixes
+format: '{DISPLAYNAME}&7: &f{MESSAGE}'
+
+group-formats:
+  default: '&7[&fMember&7] {DISPLAYNAME}&7: &f{MESSAGE}'
+  vip: '&7[&a&lVIP&7] {DISPLAYNAME}&7: &a{MESSAGE}'
+  mvp: '&7[&b&lMVP&7] {DISPLAYNAME}&7: &b{MESSAGE}'
+  mod: '&7[&e&lMOD&7] {DISPLAYNAME}&7: &e{MESSAGE}'
+  admin: '&7[&c&lADMIN&7] {DISPLAYNAME}&7: &c{MESSAGE}'
+  owner: '&7[&4&lOWNER&7] {DISPLAYNAME}&7: &4{MESSAGE}'
+

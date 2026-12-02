@@ -1,0 +1,151 @@
+# ============================================
+#   EssentialsX Configuration
+#   OctaDevs TOURNAMENTS
+# ============================================
+
+###############
+#  General    #
+###############
+ops-name-color: '4'
+nickname-prefix: '~'
+max-nick-length: 15
+nick-readonly: true
+change-displayname: true
+change-playerlist: false
+change-tab-complete-name: false
+add-prefix-suffix: false
+add-prefix-in-playerlist: true
+add-suffix-in-playerlist: true
+unsafe-enchantments: false
+confirm-home-overwrite: false
+
+# Login / Logout
+custom-join-message: "none"
+custom-quit-message: "none"
+hide-join-quit-messages: true
+
+# MOTD (Message of the day shown on /motd)
+message-of-the-day:
+  - ''
+  - '&b&l⭐ &b&lOctaDevs TOURNAMENTS &b&l⭐'
+  - ''
+  - '&7Welcome to the server, &e{PLAYER}&7!'
+  - ''
+  - '&a✦ &fPvP Tournaments &a✦ &fBedWars &a✦ &fSkyWars'
+  - '&a✦ &fCustom Games &a✦ &fLeaderboards &a✦ &fRewards'
+  - ''
+  - '&7Discord: &bdiscord.gg/octadevs'
+  - '&7Store: &bstore.octadevs.com'
+  - ''
+
+# Rules
+rules:
+  - '&b&l⭐ OctaDevs TOURNAMENTS Rules ⭐'
+  - ''
+  - '&e1. &fNo hacking, cheating, or exploiting.'
+  - '&e2. &fNo spamming or advertising.'
+  - '&e3. &fBe respectful to all players.'
+  - '&e4. &fNo teaming in solo games.'
+  - '&e5. &fFollow staff instructions.'
+  - '&e6. &fReport bugs, don''t exploit them.'
+  - ''
+  - '&cBreaking rules may result in a permanent ban.'
+
+############
+#  Economy #
+############
+currency-symbol: '$'
+max-money: 10000000000000
+min-money: -10000
+economy-log-enabled: false
+starting-balance: 0
+
+###############
+#  Homes      #
+###############
+sethome-multiple:
+  default: 1
+  vip: 3
+  mvp: 5
+  admin: 10
+
+###############
+#  Spawning   #
+###############
+spawn-on-join: true
+spawn-on-join-groups:
+  - default
+respawn-at-home: false
+newbies:
+  spawnpoint: default
+  announce-format: ''
+  kit: ''
+
+###############
+#  Teleport   #
+###############
+teleport-delay: 3
+teleport-cooldown: 5
+teleport-invulnerability: 3
+teleport-safety: true
+
+###############
+#  Chat       #
+###############
+chat:
+  radius: 0
+  format: '{DISPLAYNAME}&7: &f{MESSAGE}'
+  group-formats:
+    default: '&7[&fMember&7] {DISPLAYNAME}&7: &f{MESSAGE}'
+    vip: '&7[&aVIP&7] {DISPLAYNAME}&7: &f{MESSAGE}'
+    mvp: '&7[&bMVP&7] {DISPLAYNAME}&7: &f{MESSAGE}'
+    mod: '&7[&eMod&7] {DISPLAYNAME}&7: &f{MESSAGE}'
+    admin: '&7[&cAdmin&7] {DISPLAYNAME}&7: &f{MESSAGE}'
+    owner: '&7[&4Owner&7] {DISPLAYNAME}&7: &f{MESSAGE}'
+
+###############
+#  Kits       #
+###############
+kit-auto-equip: false
+
+###############
+#  Protection #
+###############
+protect:
+  prevent:
+    lava-flow: false
+    water-flow: false
+    water-bucket-flow: false
+    fire-spread: true
+    tnt-explosion: false
+    tnt-playerdamage: false
+    tnt-minecart-explosion: false
+    tnt-minecart-playerdamage: false
+    creeper-explosion: false
+    creeper-playerdamage: false
+    creeper-blockdamage: false
+    enderman-pickup: false
+    villager-death: false
+
+###############
+#  AFK        #
+###############
+auto-afk: 300
+auto-afk-kick: -1
+freeze-afk-players: false
+
+###############
+#  Commands   #
+###############
+disabled-commands:
+  - nick
+  - give
+  - enchant
+
+per-player-locale: true
+debug: false
+remove-god-on-disconnect: false
+auto-equip-armor: false
+allow-world-in-broadcastworld: true
+update-check: false
+

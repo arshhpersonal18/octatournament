@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.164.205.236
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1796140683916
+  login: 1796138322203
+money: '0'
+last-account-name: Arshh6769
+lastlocation:
+  world: 8ac5d738-81d9-48be-b57a-7ec193e22ab5
+  world-name: world
+  x: 1.065140990870233
+  y: 121.0
+  z: 4.604715049965759
+  yaw: -171.06292724609375
+  pitch: 26.991819381713867
+logoutlocation:
+  world: 8ac5d738-81d9-48be-b57a-7ec193e22ab5
+  world-name: world
+  x: -15.481320354515912
+  y: 122.80868704277303
+  z: 8.657471314979869
+  yaw: 0.291900634765625
+  pitch: 22.538114547729492

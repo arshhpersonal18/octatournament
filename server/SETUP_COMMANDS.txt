@@ -1,0 +1,233 @@
+# ============================================
+#   OctaDevs TOURNAMENTS
+#   First-Run Setup Commands
+#   Run these IN-GAME after first server start
+# ============================================
+
+# =====================
+#  STEP 1: Set Spawn
+# =====================
+# Fly to desired lobby spawn location, then:
+/setworldspawn
+
+# =====================
+#  STEP 2: Create WorldGuard Lobby Region
+# =====================
+# Select the lobby area with WorldEdit wand (wooden axe)
+# Stand at corner 1:
+//pos1
+# Go to opposite corner:
+//pos2
+# Create the region:
+/rg define lobby
+/rg flag lobby pvp deny
+/rg flag lobby mob-spawning deny
+/rg flag lobby block-break deny
+/rg flag lobby block-place deny
+/rg flag lobby creeper-explosion deny
+/rg flag lobby tnt deny
+/rg flag lobby fire-spread deny
+/rg flag lobby invincibility allow
+/rg flag lobby hunger-drain deny
+/rg flag lobby greeting &b&l⭐ OctaDevs TOURNAMENTS ⭐ &r&7Welcome to the Lobby!
+/rg flag lobby farewell &7Leaving the lobby...
+/rg flag lobby interact allow
+/rg priority lobby 10
+
+# =====================
+#  STEP 3: Create Holograms
+# =====================
+# Main welcome hologram (above spawn):
+/dh create welcome
+/dh addline welcome &b&l⭐ &f&lOctaDevs TOURNAMENTS &b&l⭐
+/dh addline welcome
+/dh addline welcome &e&lWelcome to the Server!
+/dh addline welcome
+/dh addline welcome &7Choose a game mode from the NPCs below
+/dh addline welcome &7or use &e/menu &7to open the game selector!
+/dh addline welcome
+/dh addline welcome &a▸ &fPlayers Online: &b{online}/{max_players}
+/dh addline welcome &a▸ &fDiscord: &bdiscord.gg/octadevs
+/dh addline welcome
+/dh addline welcome &7&o✦ Compete. Conquer. Champion. ✦
+/dh movehere welcome
+
+# PvP Arena hologram:
+/dh create pvp_holo
+/dh addline pvp_holo &c&l⚔ PvP Arena ⚔
+/dh addline pvp_holo &7Fight to the death!
+/dh addline pvp_holo &e&lRIGHT-CLICK NPC TO JOIN
+/dh movehere pvp_holo
+
+# BedWars hologram:
+/dh create bedwars_holo
+/dh addline bedwars_holo &d&l🛏 BedWars 🛏
+/dh addline bedwars_holo &7Destroy beds & be the last team!
+/dh addline bedwars_holo &e&lRIGHT-CLICK NPC TO JOIN
+/dh movehere bedwars_holo
+
+# SkyWars hologram:
+/dh create skywars_holo
+/dh addline skywars_holo &a&l🏝 SkyWars 🏝
+/dh addline skywars_holo &7Battle on floating islands!
+/dh addline skywars_holo &e&lRIGHT-CLICK NPC TO JOIN
+/dh movehere skywars_holo
+
+# Rules hologram:
+/dh create rules_holo
+/dh addline rules_holo &6&l📜 Server Rules 📜
+/dh addline rules_holo
+/dh addline rules_holo &e1. &fNo Hacking or Cheating
+/dh addline rules_holo &e2. &fNo Spamming or Advertising
+/dh addline rules_holo &e3. &fBe Respectful to All
+/dh addline rules_holo &e4. &fNo Teaming in Solo Games
+/dh addline rules_holo &e5. &fFollow Staff Instructions
+/dh addline rules_holo
+/dh addline rules_holo &c&lBreaking rules = BAN
+/dh movehere rules_holo
+
+# =====================
+#  STEP 4: Create NPCs (ZNPCsPlus)
+# =====================
+# PvP NPC (stand where you want it):
+/znpcs create pvp_npc PLAYER
+/znpcs skin pvp_npc mineskin:warrior
+/znpcs action add pvp_npc message &c&l⚔ PvP Arena &7| &fComing soon!
+/znpcs hologram pvp_npc add &c&l⚔ PvP Arena
+/znpcs hologram pvp_npc add &7Click to join!
+
+# BedWars NPC:
+/znpcs create bedwars_npc PLAYER
+/znpcs skin bedwars_npc mineskin:builder
+/znpcs action add bedwars_npc message &d&l🛏 BedWars &7| &fComing soon!
+/znpcs hologram bedwars_npc add &d&l🛏 BedWars
+/znpcs hologram bedwars_npc add &7Click to join!
+
+# SkyWars NPC:
+/znpcs create skywars_npc PLAYER
+/znpcs skin skywars_npc mineskin:explorer
+/znpcs action add skywars_npc message &a&l🏝 SkyWars &7| &fComing soon!
+/znpcs hologram skywars_npc add &a&l🏝 SkyWars
+/znpcs hologram skywars_npc add &7Click to join!
+
+# Info NPC:
+/znpcs create info_npc PLAYER
+/znpcs skin info_npc mineskin:librarian
+/znpcs action add info_npc message &b&l⭐ OctaDevs &7| &fWelcome! Use /menu to explore.
+/znpcs hologram info_npc add &6&lℹ Information
+/znpcs hologram info_npc add &7Click for help!
+
+# =====================
+#  STEP 5: Setup Permissions (LuckPerms)
+# =====================
+# Create groups:
+/lp creategroup default
+/lp creategroup vip
+/lp creategroup mvp
+/lp creategroup mod
+/lp creategroup admin
+/lp creategroup owner
+
+# Set group weights (higher = more priority):
+/lp group default setweight 1
+/lp group vip setweight 10
+/lp group mvp setweight 20
+/lp group mod setweight 30
+/lp group admin setweight 40
+/lp group owner setweight 50
+
+# Set prefixes:
+/lp group default meta setprefix 1 "&7[Member] &7"
+/lp group vip meta setprefix 10 "&a[VIP] &a"
+/lp group mvp meta setprefix 20 "&b[MVP] &b"
+/lp group mod meta setprefix 30 "&e[MOD] &e"
+/lp group admin meta setprefix 40 "&c[ADMIN] &c"
+/lp group owner meta setprefix 50 "&4[OWNER] &4"
+
+# Set inheritance:
+/lp group vip parent add default
+/lp group mvp parent add vip
+/lp group mod parent add mvp
+/lp group admin parent add mod
+/lp group owner parent add admin
+
+# Default permissions:
+/lp group default permission set essentials.help true
+/lp group default permission set essentials.msg true
+/lp group default permission set essentials.r true
+/lp group default permission set essentials.spawn true
+/lp group default permission set essentials.rules true
+/lp group default permission set essentials.motd true
+/lp group default permission set essentials.list true
+
+# VIP permissions:
+/lp group vip permission set essentials.fly true
+/lp group vip permission set essentials.hat true
+/lp group vip permission set essentials.nick true
+
+# Mod permissions:
+/lp group mod permission set essentials.kick true
+/lp group mod permission set essentials.mute true
+/lp group mod permission set essentials.tempban true
+/lp group mod permission set essentials.vanish true
+/lp group mod permission set essentials.invsee true
+/lp group mod permission set worldedit.* true
+
+# Admin permissions:
+/lp group admin permission set essentials.ban true
+/lp group admin permission set essentials.unban true
+/lp group admin permission set essentials.gamemode true
+/lp group admin permission set essentials.tp true
+/lp group admin permission set essentials.tphere true
+/lp group admin permission set worldguard.region.* true
+/lp group admin permission set decentholograms.admin true
+
+# Owner permissions:
+/lp group owner permission set * true
+
+# Make yourself owner:
+/lp user YOUR_USERNAME parent set owner
+
+# =====================
+#  STEP 6: PlaceholderAPI Expansions
+# =====================
+/papi ecloud download Player
+/papi ecloud download Server
+/papi ecloud download Math
+/papi ecloud download Essentials
+/papi ecloud download LuckPerms
+/papi reload
+
+# =====================
+#  STEP 7: Build the Lobby
+# =====================
+# Use WorldEdit to build a lobby platform:
+# Stand at center of where you want the lobby:
+//cyl quartz_block 20 1
+//cyl cyan_terracotta 18 1
+//cyl light_blue_concrete 15 1
+//cyl blue_concrete 10 1
+
+# Build walls around the platform:
+//walls cyan_stained_glass
+
+# Set the world spawn:
+/setworldspawn
+
+# Save the lobby region:
+/rg define lobby
+
+# =====================
+#  STEP 8: Sound Effects (via command blocks)
+# =====================
+# Place a repeating command block at spawn for ambient sounds:
+# Command: /execute at @a[tag=!played_join_sound] run playsound minecraft:entity.player.levelup master @a[tag=!played_join_sound] ~ ~ ~ 1 1
+# Then chain: /tag @a add played_join_sound
+
+# Join sound (put in a function or use Essentials):
+# /playsound minecraft:entity.player.levelup master @a ~ ~ ~ 1 1
+
+# =====================
+#  DONE! Your server is ready!
+# =====================
+

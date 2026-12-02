@@ -1,0 +1,20 @@
+name: OctaTournament
+version: 1.1.0
+main: com.octadevs.tournament.OctaTournamentPlugin
+api-version: '1.21'
+authors: [OctaDevs]
+description: Complete competitive tournament plugin for OCTA TOURNAMENT (50 players, 3 phases, Bo3 final, 4 parallel arenas, spectate, bracket GUI, practice, hosts, stats).
+softdepend: [DecentHolograms, PlaceholderAPI, Vault, LuckPerms, ZNPCsPlus, GrimAC, AuthMe, Sonar]
+
+commands:
+  octa:
+    description: Main OCTA TOURNAMENT command (admin, bracket, spectate, practice).
+    usage: /octa help
+
+permissions:
+  octa.admin:
+    description: Allows full administration of OCTA TOURNAMENT.
+    default: op
+  octa.host:
+    description: Tournament host/moderator role (excluded from matches, green nametag).
+    default: false

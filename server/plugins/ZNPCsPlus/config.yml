@@ -1,0 +1,27 @@
+# ============================================
+#   ZNPCsPlus Configuration - NPC Plugin
+#   OctaDevs TOURNAMENTS
+# ============================================
+
+# NPC interaction cooldown in milliseconds
+npc-interact-cooldown: 1000
+
+# View distance for NPCs (in blocks)
+npc-view-distance: 32
+
+# Whether NPCs should look at nearby players
+npc-look-at-player: true
+npc-look-at-player-distance: 5.0
+
+# Glow effect settings
+glow-color: WHITE
+
+# Whether to check for updates
+check-for-updates: false
+
+# Skin fetcher timeout (ms)
+skin-fetcher-timeout: 5000
+
+# Line spacing for hologram above NPCs
+line-spacing: 0.3
+

@@ -1,0 +1,11 @@
+# Paper runtime-generated caches (auto-downloaded/remapped on boot)
+server/cache/
+server/versions/
+server/libraries/
+server/logs/
+server/plugins/.paper-remapped/
+server/world/session.lock
+
+# Build artifacts (compiled JAR is committed in server/plugins/OctaTournament-1.0.0.jar)
+OctaTournament/target/
+backups/

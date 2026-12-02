@@ -1,0 +1,28 @@
+location: world:0.5:125.0:5.5
+enabled: true
+display-range: 48
+update-range: 48
+update-interval: 20
+facing: 0.0
+down-origin: false
+pages:
+- lines:
+  - content: '&b&l⭐ OCTA TOURNAMENT ⭐'
+    height: 0.32
+  - content: ''
+    height: 0.2
+  - content: '&e&l50-Player Competitive Tournament'
+    height: 0.3
+  - content: '&71. Phase 1: &fParkour Qualification'
+    height: 0.3
+  - content: '&72. Phase 2: &f1v1 Netherite PvP'
+    height: 0.3
+  - content: '&73. Phase 3: &fBest-of-3 Grand Final'
+    height: 0.3
+  - content: ''
+    height: 0.2
+  - content: '&6&lPRIZE: &a&lVIP RANK &7on &bplay.octadevs.fun'
+    height: 0.3
+  - content: '&eWalk North to the &bOCTA TOURNAMENT &eNPC to join!'
+    height: 0.3
+  actions: {}
