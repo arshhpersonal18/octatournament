@@ -1,7 +1,6 @@
 # ============================================
-#   OCTA TOURNAMENT - Rounds Configuration
+#   OCTA TOURNAMENT - Unified Rounds Config
 # ============================================
-# Minimum recommended rounds: 5 (default: 6)
 
 enabled: true
 minimum_rounds: 5
@@ -26,7 +25,7 @@ modules:
   lobby_signs: true
   integrations: true
 
-# Ordered list of tournament rounds
+# Ordered list of tournament rounds (all 7 rounds configurable)
 rounds:
   1:
     mode: PARKOUR
@@ -41,17 +40,17 @@ rounds:
     scoring: SURVIVAL
     best_of: 1
   3:
+    mode: BLOCK_PARTY
+    duration: 240
+    maps: [block_party_grid]
+    scoring: SURVIVAL
+    best_of: 1
+  4:
     mode: SURVIVAL_GAMES
     duration: 600
     maps: [forest_ruins, desert_outpost]
     scoring: PLACEMENT
     best_of: 1
-  4:
-    mode: DUEL_BRACKET
-    duration: 900
-    maps: [colosseum, sky_platform]
-    scoring: BRACKET
-    best_of: 3
   5:
     mode: KING_OF_HILL
     duration: 300
@@ -59,6 +58,12 @@ rounds:
     scoring: POINTS
     best_of: 1
   6:
+    mode: DUEL_BRACKET
+    duration: 900
+    maps: [colosseum, sky_platform]
+    scoring: BRACKET
+    best_of: 3
+  7:
     mode: END_WAR
     duration: 900
     maps: [end_citadel]
