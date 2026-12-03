@@ -1,0 +1,25 @@
+# ============================================
+#   OCTA TOURNAMENT - Robux Prize Configuration
+# ============================================
+
+prizes:
+  enabled: true
+  currency: "Robux"
+  # Placement -> reward. Top 3 only by default.
+  placements:
+    1: { robux: 200, label: "🥇 1st Place" }
+    2: { robux: 100, label: "🥈 2nd Place" }
+    3: { robux: 50,  label: "🥉 3rd Place" }
+  # Optional extras on top of Robux (tokens, cosmetics, champion tag)
+  extras:
+    1: { tokens: 500, cosmetic: "champion_particles", tag: "[CHAMP]" }
+    2: { tokens: 250, cosmetic: "runnerup_particles", tag: "[2ND]" }
+    3: { tokens: 100, cosmetic: null,                 tag: "[3RD]" }
+  broadcast:
+    on_finish: true
+    message: "&6🏆 &e%player% placed &6#%placement% &eand won &b%robux% Robux&e!"
+  payout:
+    # Robux can't be auto-sent — this governs staff workflow.
+    mode: MANUAL            # MANUAL | WEBHOOK
+    webhook_url: ""         # optional Discord webhook for staff payout queue
+    require_roblox_username: true

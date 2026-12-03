@@ -1,15 +1,22 @@
 name: OctaTournament
-version: 1.1.0
+version: 2.0.0
 main: com.octadevs.tournament.OctaTournamentPlugin
 api-version: '1.21'
 authors: [OctaDevs]
-description: Complete competitive tournament plugin for OCTA TOURNAMENT (50 players, 3 phases, Bo3 final, 4 parallel arenas, spectate, bracket GUI, practice, hosts, stats).
-softdepend: [DecentHolograms, PlaceholderAPI, Vault, LuckPerms, ZNPCsPlus, GrimAC, AuthMe, Sonar]
+description: Complete competitive tournament plugin for OCTA TOURNAMENT (6-round rotation, 12+ gamemodes, 12+ maps, spectator HUD, Robux prizes).
+softdepend: [DecentHolograms, PlaceholderAPI, Vault, LuckPerms, ZNPCsPlus, GrimAC, AuthMe, Sonar, WorldEdit]
 
 commands:
   octa:
-    description: Main OCTA TOURNAMENT command (admin, bracket, spectate, practice).
+    description: Main OCTA TOURNAMENT command.
     usage: /octa help
+  tournament:
+    description: Tournament rounds, maps, betting, spectating, challenges, and Robux prizes.
+    usage: /tournament help
+  tc:
+    description: Staff commentary broadcast to all spectators.
+    permission: octatournament.commentary
+    usage: /tc <message>
 
 permissions:
   octa.admin:
@@ -18,3 +25,24 @@ permissions:
   octa.host:
     description: Tournament host/moderator role (excluded from matches, green nametag).
     default: false
+  octatournament.predict:
+    description: Allow spectators to bet tokens on round winners.
+    default: true
+  octatournament.vote:
+    description: Allow participants to vote for the next map.
+    default: true
+  octatournament.spectate:
+    description: Allow spectating active matches.
+    default: true
+  octatournament.challenge:
+    description: Allow informal 1v1 challenges.
+    default: true
+  octatournament.prizes:
+    description: Allow viewing tournament Robux prizes.
+    default: true
+  octatournament.commentary:
+    description: Allow broadcasting [LIVE] commentary to spectators.
+    default: op
+  octatournament.admin:
+    description: Full admin access for /tournament management & payouts.
+    default: op

@@ -1,0 +1,66 @@
+# ============================================
+#   OCTA TOURNAMENT - Rounds Configuration
+# ============================================
+# Minimum recommended rounds: 5 (default: 6)
+
+enabled: true
+minimum_rounds: 5
+
+voting:
+  enabled: true
+  duration_seconds: 30
+
+betting:
+  enabled: true
+  min: 10
+  max: 500
+  payout_multiplier: 2.0
+  starting_tokens: 100
+
+modules:
+  round_system: true
+  spectator_hud: true
+  cosmetics: true
+  objectives: true
+  robux_prizes: true
+  lobby_signs: true
+  integrations: true
+
+# Ordered list of tournament rounds
+rounds:
+  1:
+    mode: PARKOUR
+    duration: 300
+    maps: [spiral, nether_run]
+    scoring: TIME
+    best_of: 1
+  2:
+    mode: SPLEEF
+    duration: 240
+    maps: [ice_arena, lava_pit]
+    scoring: SURVIVAL
+    best_of: 1
+  3:
+    mode: SURVIVAL_GAMES
+    duration: 600
+    maps: [forest_ruins, desert_outpost]
+    scoring: PLACEMENT
+    best_of: 1
+  4:
+    mode: DUEL_BRACKET
+    duration: 900
+    maps: [colosseum, sky_platform]
+    scoring: BRACKET
+    best_of: 3
+  5:
+    mode: KING_OF_HILL
+    duration: 300
+    maps: [temple, volcano]
+    scoring: POINTS
+    best_of: 1
+  6:
+    mode: END_WAR
+    duration: 900
+    maps: [end_citadel]
+    scoring: OBJECTIVE
+    best_of: 1
