@@ -121,8 +121,8 @@ snapshots:
     directory:
 
 navigation-wand:
-    item: minecraft:compass
-    max-distance: 100
+    item: minecraft:air
+    max-distance: 0
 
 scripting:
     timeout: 3000

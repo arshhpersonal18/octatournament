@@ -50,7 +50,7 @@ public class TournamentHologramManager {
 
     public void updateNpcHologram() {
         if (!useDecentHolograms) return;
-        Location loc = config.getLocation("npc").clone().add(0, 3.3, 0);
+        Location loc = config.getLocation("npc").clone().add(0, 4.3, 0);
         List<String> lines = Arrays.asList(
                 "#ICON: NETHER_STAR",
                 "&b&lOCTA TOURNAMENT",
@@ -67,7 +67,7 @@ public class TournamentHologramManager {
         World w = config.getLocation("npc").getWorld();
         if (w == null) return;
 
-        createOrUpdate(PRACTICE_HOLO, new Location(w, 13.5, 125.2, 0.5), Arrays.asList(
+        createOrUpdate(PRACTICE_HOLO, new Location(w, 13.5, 126.5, 0.5), Arrays.asList(
                 "#ICON: DIAMOND_BOOTS",
                 "&a&lPRACTICE PARKOUR",
                 "&7Warm up before rounds start!",
@@ -75,7 +75,7 @@ public class TournamentHologramManager {
                 "&btournament.octadevs.fun"
         ));
 
-        createOrUpdate(PRIZES_HOLO, new Location(w, -12.5, 125.2, 0.5), Arrays.asList(
+        createOrUpdate(PRIZES_HOLO, new Location(w, -12.5, 126.5, 0.5), Arrays.asList(
                 "#ICON: GOLD_INGOT",
                 "&6&lROBUX & VIP PRIZES",
                 "&ePool: &b&l%octa_prize_pool%",
@@ -83,7 +83,7 @@ public class TournamentHologramManager {
                 "&e&l▶ CLICK FOR BREAKDOWN ◀"
         ));
 
-        createOrUpdate(BRACKET_HOLO, new Location(w, 0.5, 125.2, 13.5), Arrays.asList(
+        createOrUpdate(BRACKET_HOLO, new Location(w, 0.5, 126.5, 13.5), Arrays.asList(
                 "#ICON: NETHERITE_SWORD",
                 "&e&lBRACKET & SPECTATE",
                 "&7View matchups & watch live!",
@@ -91,7 +91,7 @@ public class TournamentHologramManager {
                 "&btournament.octadevs.fun"
         ));
 
-        createOrUpdate(RULES_HOLO, new Location(w, 0.5, 125.2, -12.5), Arrays.asList(
+        createOrUpdate(RULES_HOLO, new Location(w, 0.5, 126.5, -12.5), Arrays.asList(
                 "#ICON: WRITABLE_BOOK",
                 "&f&lRULES & YOUR STATS",
                 "&7No Hacks &8• &7No Teaming &8• &7Fair Play",
@@ -102,7 +102,7 @@ public class TournamentHologramManager {
 
     public void updateWaitingHologram(int joinedCount) {
         if (!useDecentHolograms) return;
-        Location loc = config.getLocation("waiting_area").clone().add(0, 4.0, -7.0);
+        Location loc = config.getLocation("waiting_area").clone().add(0, 5.0, -7.0);
         int max = config.getMaxPlayers();
         String colorCode = getCountColor(joinedCount);
 
@@ -124,7 +124,7 @@ public class TournamentHologramManager {
 
     public void updateLeaderboardHologram(List<PlayerStats> allStats, String prizePoolSummary) {
         if (!useDecentHolograms) return;
-        Location loc = config.getLocation("leaderboard_hologram").clone().add(0, 0.8, 0);
+        Location loc = config.getLocation("leaderboard_hologram").clone().add(0, 1.8, 0);
         List<PlayerStats> sorted = new ArrayList<>(allStats);
         sorted.sort(Comparator.comparingInt(PlayerStats::getKills).reversed()
                 .thenComparingInt(PlayerStats::getBestStreak).reversed());
@@ -154,7 +154,7 @@ public class TournamentHologramManager {
 
     public void createChampionshipHologram() {
         if (!useDecentHolograms) return;
-        Location loc = config.getLocation("championship_arena_center").clone().add(0, 6.8, 0);
+        Location loc = config.getLocation("championship_arena_center").clone().add(0, 7.8, 0);
         List<String> lines = Arrays.asList(
                 "#ICON: NETHER_STAR",
                 "&b&lOCTA TOURNAMENT",
