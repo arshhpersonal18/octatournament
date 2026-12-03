@@ -1,51 +1,56 @@
 # ============================================
-#   TAB - Tab List & Scoreboard Configuration
-#   OCTA TOURNAMENT - tournament.octadevs.fun
+#   TAB Configuration - OCTA TOURNAMENT
+#   tournament.octadevs.fun
 # ============================================
 
 header-footer:
   enabled: true
-  header:
-    - '&b&l★ &f&lOCTA TOURNAMENT &b&l★'
-    - '&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
-    - '&e7 Rounds &8• &b4 Arenas &8• &6200/100/50 Robux'
-  footer:
-    - '&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
-    - '&7Online: &a%online%&7/&f50 &8| &7Ping: &a%ping%ms &8| &7TPS: &a%tps%'
-    - '&btournament.octadevs.fun'
+  designs:
+    default:
+      header:
+        - "<#FFFFFF>&m                                                </#FFFF00>"
+        - "&bYou are Playing on &e&oOCTA TOURNAMENT &dby &a&oOCTADEVS"
+        - "&r&bOnline: &f%online%  &7|  &bPing: &f%ping%ms"
+        - ""
+      footer:
+        - "&b&lDISCORD &r&7| &r&d&lTOURNAMENT"
+        - ""
+        - "&r&7&lConnect at &6&ltournament.octadevs.fun"
+        - "<#FFFFFF>&m                                                </#FFFF00>"
 
 tablist-name-formatting:
   enabled: true
   disable-condition: '%world%=disabledworld'
 
-scoreboard:
+scoreboard-teams:
   enabled: true
-  toggle-command: /sb
-  remember-toggle-choice: true
-  hidden-by-default: false
-  delay-on-join-milliseconds: 0
-  scoreboards:
-    lobby:
-      title: '&b&l★ &f&lOCTA TOURNAMENT &b&l★'
-      lines:
-        - '&8&m--------------------'
-        - '&b&l⚡ PLAYER'
-        - ' &fName: &b%player%'
-        - ' &fRank: &a%group%'
-        - ' &fRole: %octa_role%'
-        - ''
-        - '&6&l🏆 TOURNAMENT'
-        - ' &fRound: &e%octa_round%'
-        - ' &fJoined: &a%octa_registered%&7/&f50'
-        - ' &fPrize: &b%octa_prize_pool%'
-        - ''
-        - '&e&l⚔ YOUR STATS'
-        - ' &fKills: &a%octa_kills% &8| &fStreak: &6%octa_streak%'
-        - ' &fTokens: &6🪙 %octa_tokens%'
-        - '&8&m--------------------'
-        - '&btournament.octadevs.fun'
+  enable-collision: true
+  invisible-nametags: false
+  sorting-types:
+    - "GROUPS:owner,admin,host,mod,mvp,vip,default"
+    - "PLACEHOLDER_A_TO_Z:%player%"
+  case-sensitive-sorting: true
+  can-see-friendly-invisibles: false
+  disable-condition: '%world%=disabledworld'
 
-nametags:
+playerlist-objective:
+  enabled: true
+  value: "%ping%"
+  fancy-value: "%ping%"
+  title: "TAB"
+  render-type: INTEGER
+  disable-condition: '%world%=disabledworld'
+
+belowname-objective:
+  enabled: false
+  value: "%health%"
+  fancy-value: "&c%health%"
+  fancy-value-default: "NPC"
+  title: "&cHealth"
+  disable-condition: '%world%=disabledworld'
+  view-distance: 10
+
+prevent-spectator-effect:
   enabled: true
 
 bossbar:
@@ -54,34 +59,98 @@ bossbar:
   remember-toggle-choice: false
   hidden-by-default: false
   bars:
-    welcome:
-      style: PROGRESS
-      color: BLUE
-      progress: '100'
-      text: '&b&l★ OCTA TOURNAMENT ★ &8| &6200/100/50 Robux &8| &ftournament.octadevs.fun'
+    ServerInfo:
+      style: "PROGRESS"
+      color: "%animation:barcolors%"
+      progress: "100"
+      text: "&bPlaying in &e&lOCTA TOURNAMENT"
 
-belowname-objective:
+scoreboard:
   enabled: true
-  number: '%health%'
-  title: '&c♥'
-  view-distance: 10
+  toggle-command: /sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    scoreboard-1.20.3+:
+      title: "<shadow:#000000FF><sprite:blocks:block/campfire_fire> &#00E5FF&lOCTA TOURNAMENT"
+      display-condition: "%player-version-id%>=765;%bedrock%=false"
+      lines:
+        - "%animation:MyAnimation1%"
+        - "<shadow:#000000FF><head:name:%player%> &#FFF200%player_name%"
+        - "<shadow:#000000FF><sprite:blocks:block/spore_blossom> &fRank: &f%luckperms_prefix%"
+        - "<shadow:#000000FF><sprite:items:item/nether_star> &fRound: &#00E5FF%octa_round%"
+        - "<shadow:#000000FF><sprite:items:item/diamond_sword> &fKills: &#FB055E%octa_kills%"
+        - "<shadow:#000000FF><sprite:items:item/barrier> &fDeaths: &#FB7800%octa_deaths%"
+        - "<shadow:#000000FF><sprite:items:item/gold_ingot> &fTokens: &#6EFB00%octa_tokens%"
+        - "<shadow:#000000FF><sprite:items:item/clock_00> &fStreak: &#FBE200%octa_streak%"
+        - "%animation:MyAnimation1%"
+        - "&btournament.octadevs.fun"
+    scoreboard:
+      title: "<#00E5FF>OCTA TOURNAMENT</#FFF200>"
+      lines:
+        - "%animation:MyAnimation1%"
+        - "&ePlayer&7: &f%player%"
+        - "&bRank&7: &f%group%"
+        - "&bRound&7: &e%octa_round%"
+        - "&aKills&7: &f%octa_kills% &8| &cDeaths&7: &f%octa_deaths%"
+        - "&6Tokens&7: &e%octa_tokens%"
+        - "&eOnline&7: &f%online% &8| &bPing&7: &f%ping%ms"
+        - "%animation:MyAnimation1%"
+        - "&btournament.octadevs.fun"
 
-prevent-spectator-effect:
-  enabled: true
-
-per-world-playerlist:
+layout:
   enabled: false
-  allow-bypass-permission: false
+
+ping-spoof:
+  enabled: false
+  value: 0
+
+global-playerlist:
+  enabled: false
 
 placeholders:
-  date-format: dd/MM/yyyy
-  time-format: HH:mm:ss
+  date-format: "dd.MM.yyyy"
+  time-format: "HH:mm:ss"
   time-offset: 5.5
   register-tab-expansion: false
   locale: en-US
 
-placeholder-output-replacements: {}
+placeholder-output-replacements:
+  "%essentials_vanished%":
+    "yes": "&7| Vanished"
+    "no": ""
 
-playerlist-objective:
-  enabled: true
-  value: '%ping%'
+placeholder-refresh-intervals:
+  default-refresh-interval: 500
+  "%server_uptime%": 1000
+  "%server_tps_1_colored%": 1000
+  "%player_health%": 200
+  "%player_ping%": 1000
+
+assign-groups-by-permissions: false
+primary-group-finding-list:
+  - Owner
+  - Admin
+  - Host
+  - Mod
+  - default
+permission-refresh-interval: 1000
+debug: false
+
+mysql:
+  enabled: false
+
+proxy-support:
+  enabled: false
+
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+
+config-version: 7
+
+per-world-playerlist:
+  enabled: false
+
+compensate-for-packetevents-bug: false
