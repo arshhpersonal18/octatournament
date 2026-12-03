@@ -61,32 +61,30 @@ scoreboard:
   delay-on-join-milliseconds: 0
   scoreboards:
     scoreboard-1.20.3+:
-      title: <shadow:#000000FF><sprite:blocks:block/campfire_fire> &#00E5FF&lOCTA
-        TOURNAMENT
+      title: '&b&l★ &f&lOCTA TOURNAMENT &b&l★'
       display-condition: '%player-version-id%>=765;%bedrock%=false'
       lines:
       - '%animation:MyAnimation1%'
-      - <shadow:#000000FF><head:name:%player%> &#FFF200%player_name%
-      - '<shadow:#000000FF><sprite:blocks:block/spore_blossom> &fRank: &f%luckperms_prefix%'
-      - '<shadow:#000000FF><sprite:items:item/nether_star> &fRound: &#00E5FF%octa_round%'
-      - '<shadow:#000000FF><sprite:items:item/diamond_sword> &fKills: &#FB055E%octa_kills%'
-      - '<shadow:#000000FF><sprite:items:item/barrier> &fDeaths: &#FB7800%octa_deaths%'
-      - '<shadow:#000000FF><sprite:items:item/gold_ingot> &fTokens: &#6EFB00%octa_tokens%'
-      - '<shadow:#000000FF><sprite:items:item/clock_00> &fStreak: &#FBE200%octa_streak%'
+      - '&e&l⚡ &f&l%player_name%'
+      - '&d&l✦ &f&oRank&7: %luckperms_prefix%'
+      - '&b&l★ &f&oRound&7: &#00E5FF&l%octa_round%'
+      - '&c&l⚔ &f&oKills&7: &#FB055E&l%octa_kills%'
+      - '&4&l☠ &f&oDeaths&7: &#FB7800&l%octa_deaths%'
+      - '&6&l🪙 &f&oTokens&7: &#6EFB00&l%octa_tokens%'
+      - '&e&l🔥 &f&oStreak&7: &#FBE200&l%octa_streak%'
       - '%animation:MyAnimation1%'
-      - '&btournament.octadevs.fun'
+      - '&b&o&ltournament.octadevs.fun'
     scoreboard:
-      title: <#00E5FF>OCTA TOURNAMENT</#FFF200>
+      title: '<#00E5FF>&lOCTA TOURNAMENT</#FFF200>'
       lines:
       - '%animation:MyAnimation1%'
-      - '&ePlayer&7: &f%player%'
-      - '&bRank&7: &f%group%'
-      - '&bRound&7: &e%octa_round%'
-      - '&aKills&7: &f%octa_kills% &8| &cDeaths&7: &f%octa_deaths%'
-      - '&6Tokens&7: &e%octa_tokens%'
-      - '&eOnline&7: &f%online% &8| &bPing&7: &f%ping%ms'
+      - '&e&l%player% &7(%group%&7)'
+      - '&b&oRound&7: &e&l%octa_round%'
+      - '&a&oKills&7: &f&l%octa_kills% &8| &c&oDeaths&7: &f&l%octa_deaths%'
+      - '&6&oTokens&7: &e&l%octa_tokens%'
+      - '&e&oOnline&7: &f&l%online% &8| &b&oPing&7: &f&l%ping%ms'
       - '%animation:MyAnimation1%'
-      - '&btournament.octadevs.fun'
+      - '&b&o&ltournament.octadevs.fun'
 layout:
   enabled: false
 ping-spoof:
