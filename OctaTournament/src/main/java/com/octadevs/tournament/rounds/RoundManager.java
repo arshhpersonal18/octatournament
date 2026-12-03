@@ -7,9 +7,13 @@ import com.octadevs.tournament.gamemodes.GameModeRegistry;
 import com.octadevs.tournament.maps.ArenaMap;
 import com.octadevs.tournament.maps.MapManager;
 import com.octadevs.tournament.prizes.PrizeManager;
+import com.octadevs.tournament.tournament.PlayerState;
+import com.octadevs.tournament.tournament.TournamentManager;
+import com.octadevs.tournament.tournament.TournamentPlayer;
 import com.octadevs.tournament.utilities.MessageUtil;
 import com.octadevs.tournament.utilities.SoundUtil;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -32,7 +36,7 @@ public class RoundManager {
     private final Map<UUID, Integer> totalScores = new ConcurrentHashMap<>();
     private final Map<UUID, String> mapVotes = new ConcurrentHashMap<>();
 
-    private int currentRoundIndex = 0; // 1-based when active
+    private int currentRoundIndex = 0;
     private State state = State.IDLE;
     private GameMode activeGameMode;
     private ArenaMap activeMap;
@@ -106,8 +110,10 @@ public class RoundManager {
 
     public void startRotation() {
         if (rounds.isEmpty()) return;
+        stopAll();
         totalScores.clear();
         currentRoundIndex = 0;
+        plugin.getTournamentManager().setRegistrationOpen(false);
         advanceToNextRound();
     }
 
@@ -146,7 +152,7 @@ public class RoundManager {
         mapVotes.clear();
         MessageUtil.broadcast("");
         MessageUtil.broadcast("&b&lROUND " + rc.number() + "/" + rounds.size() + " &7(" + rc.mode() + ") — &e&lMAP VOTING OPEN!");
-        MessageUtil.broadcast("&7Vote with &e/tournament arena vote <map> &7(" + votingDurationSeconds + "s): &f" + String.join(", ", rc.mapIds()));
+        MessageUtil.broadcast("&7Vote with &e/octa arena vote <map> &7(" + votingDurationSeconds + "s): &f" + String.join(", ", rc.mapIds()));
         MessageUtil.broadcast("");
 
         voteTimerTask = new BukkitRunnable() {
@@ -227,10 +233,18 @@ public class RoundManager {
         this.activeGameMode = mode;
         this.activeMap = map;
 
+        TournamentManager tm = plugin.getTournamentManager();
         List<Player> participants = new ArrayList<>();
-        for (Player p : Bukkit.getOnlinePlayers()) {
-            if (!plugin.getTournamentManager().isHost(p.getUniqueId())) {
-                participants.add(p);
+        // Prefer registered non-eliminated players if any exist; otherwise include all non-host online players
+        if (tm.getRegisteredCount() > 0) {
+            for (TournamentPlayer tp : tm.getAllPlayers()) {
+                if (tm.isHost(tp.getUuid()) || tp.getState() == PlayerState.ELIMINATED) continue;
+                Player p = Bukkit.getPlayer(tp.getUuid());
+                if (p != null && p.isOnline()) participants.add(p);
+            }
+        } else {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                if (!tm.isHost(p.getUniqueId())) participants.add(p);
             }
         }
 
@@ -256,19 +270,30 @@ public class RoundManager {
     }
 
     private void completeCurrentRound() {
+        UUID roundWinner = null;
+        int topScore = -1;
         if (activeGameMode != null) {
             for (Map.Entry<UUID, Integer> e : activeGameMode.getScores().entrySet()) {
                 totalScores.merge(e.getKey(), e.getValue(), Integer::sum);
+                if (e.getValue() > topScore) {
+                    topScore = e.getValue();
+                    roundWinner = e.getKey();
+                }
             }
-            activeGameMode.stop();
         }
+        if (roundWinner != null && plugin.getBettingManager() != null) {
+            plugin.getBettingManager().settleBets(roundWinner);
+        }
+        stopCurrentRound();
         MessageUtil.broadcast("&a✔ Round " + currentRoundIndex + "/" + rounds.size() + " complete!");
         if (currentRoundIndex >= rounds.size()) {
             finishTournament();
         } else {
             new BukkitRunnable() {
                 @Override
-                public void run() { advanceToNextRound(); }
+                public void run() {
+                    if (state != State.IDLE && state != State.FINISHED) advanceToNextRound();
+                }
             }.runTaskLater(plugin, 80L);
         }
     }
@@ -281,6 +306,26 @@ public class RoundManager {
             activeGameMode = null;
         }
         activeMap = null;
+
+        // Return non-host players cleanly to waiting area or lobby
+        TournamentManager tm = plugin.getTournamentManager();
+        Location waiting = plugin.getConfigManager().getLocation("waiting_area");
+        Location lobby = plugin.getConfigManager().getLocation("lobby_spawn");
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            if (tm.isHost(p.getUniqueId())) continue;
+            if (plugin.getMatchManager().isInMatch(p.getUniqueId())) continue;
+            plugin.getKitManager().clearAndResetPlayer(p);
+            p.setGameMode(org.bukkit.GameMode.ADVENTURE);
+            TournamentPlayer tp = tm.getPlayer(p.getUniqueId());
+            boolean inTourney = tp != null && tp.getState() != PlayerState.ELIMINATED;
+            p.teleport(inTourney ? waiting : lobby);
+        }
+    }
+
+    public void stopAll() {
+        stopCurrentRound();
+        this.state = State.IDLE;
+        this.currentRoundIndex = 0;
     }
 
     public void finishTournament() {

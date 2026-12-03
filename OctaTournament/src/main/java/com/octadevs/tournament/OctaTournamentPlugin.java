@@ -37,6 +37,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.ArrayList;
 
 public class OctaTournamentPlugin extends JavaPlugin {
+    private ConfigManager configManager;
     private SQLiteStorage storage;
     private TournamentManager tournamentManager;
     private KitManager kitManager;
@@ -54,7 +55,7 @@ public class OctaTournamentPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        ConfigManager configManager = new ConfigManager(this);
+        this.configManager = new ConfigManager(this);
         this.storage = new SQLiteStorage(this);
         this.storage.init();
 
@@ -107,21 +108,15 @@ public class OctaTournamentPlugin extends JavaPlugin {
         this.integrationManager = new IntegrationManager(this);
         this.integrationManager.detect();
 
-        // Commands
+        // Commands (single unified /octa command + /tc commentary)
         PluginCommand octaCmd = getCommand("octa");
         if (octaCmd != null) {
             octaCmd.setExecutor(new OctaCommand(
-                    configManager, tournamentManager, phase1, phase3,
+                    this, configManager, tournamentManager, phase1, phase3,
                     matchManager, rewardManager, kitManager, storage,
                     spectatorManager, practiceManager, bracketGui, preflightCheck
             ));
-            octaCmd.setTabCompleter(new OctaTabCompleter(tournamentManager, matchManager));
-        }
-
-        PluginCommand tourneyCmd = getCommand("tournament");
-        if (tourneyCmd != null) {
-            tourneyCmd.setExecutor(new TournamentCommand(this));
-            tourneyCmd.setTabCompleter(new TournamentTabCompleter(this));
+            octaCmd.setTabCompleter(new OctaTabCompleter(this, tournamentManager, matchManager));
         }
 
         PluginCommand tcCmd = getCommand("tc");
@@ -179,6 +174,7 @@ public class OctaTournamentPlugin extends JavaPlugin {
         getLogger().info("OctaTournament disabled.");
     }
 
+    public ConfigManager getConfigManager() { return configManager; }
     public TournamentManager getTournamentManager() { return tournamentManager; }
     public KitManager getKitManager() { return kitManager; }
     public MatchManager getMatchManager() { return matchManager; }

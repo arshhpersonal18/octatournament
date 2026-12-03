@@ -151,6 +151,7 @@ public class TournamentManager {
     public synchronized void stopTournament() {
         this.running = false;
         this.registrationOpen = false;
+        if (plugin.getRoundManager() != null) plugin.getRoundManager().stopAll();
         if (phase1.isActive()) phase1.stop(this);
         matchManager.cancelAllMatches();
         phase3.stop(this);

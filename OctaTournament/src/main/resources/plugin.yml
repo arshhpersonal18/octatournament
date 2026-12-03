@@ -1,18 +1,15 @@
 name: OctaTournament
-version: 2.0.0
+version: 2.1.0
 main: com.octadevs.tournament.OctaTournamentPlugin
 api-version: '1.21'
 authors: [OctaDevs]
-description: Complete competitive tournament plugin for OCTA TOURNAMENT (6-round rotation, 12+ gamemodes, 12+ maps, spectator HUD, Robux prizes).
+description: Unified OCTA TOURNAMENT v2.1 plugin (single /octa command, 6-round rotation, 13 gamemodes, 13 maps, 4 parallel PvP arenas, Robux + VIP prizes).
 softdepend: [DecentHolograms, PlaceholderAPI, Vault, LuckPerms, ZNPCsPlus, GrimAC, AuthMe, Sonar, WorldEdit]
 
 commands:
   octa:
-    description: Main OCTA TOURNAMENT command.
+    description: Unified OCTA TOURNAMENT command (lobby, rounds, phases, arenas, spectate, betting, prizes).
     usage: /octa help
-  tournament:
-    description: Tournament rounds, maps, betting, spectating, challenges, and Robux prizes.
-    usage: /tournament help
   tc:
     description: Staff commentary broadcast to all spectators.
     permission: octatournament.commentary
@@ -44,5 +41,5 @@ permissions:
     description: Allow broadcasting [LIVE] commentary to spectators.
     default: op
   octatournament.admin:
-    description: Full admin access for /tournament management & payouts.
+    description: Full admin access for /octa tournament management & payouts.
     default: op

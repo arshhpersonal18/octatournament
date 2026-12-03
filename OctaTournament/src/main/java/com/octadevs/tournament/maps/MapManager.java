@@ -57,8 +57,7 @@ public class MapManager {
                 }
             }
 
-            ArenaMap map = new ArenaMap(id, mode, worldName, minP, maxP, spawns, minReg, maxReg, features);
-            maps.put(id.toLowerCase(), map);
+            maps.put(id.toLowerCase(), new ArenaMap(id, mode, worldName, minP, maxP, spawns, minReg, maxReg, features));
         }
         plugin.getLogger().info("Loaded " + maps.size() + " maps from maps.yml.");
     }
@@ -80,27 +79,53 @@ public class MapManager {
     }
 
     /**
-     * Generates a clean, playable arena shell for a map if its primary spawn stands on air.
+     * Ensures every map has a solid, enclosed, safe playable platform & spawn pads.
      */
     public void ensureArenaBuilt(ArenaMap map) {
         if (map == null || !map.isValid()) return;
-        Location primary = map.getPrimarySpawn();
-        World w = primary.getWorld();
+        Location center = map.getCenter() != null ? map.getCenter() : map.getPrimarySpawn();
+        World w = center.getWorld();
         if (w == null) return;
 
-        int px = primary.getBlockX();
-        int py = primary.getBlockY() - 1;
-        int pz = primary.getBlockZ();
+        int cx = center.getBlockX();
+        int cy = map.getPrimarySpawn().getBlockY() - 1;
+        int cz = center.getBlockZ();
 
-        // Build clean platform if air underneath primary spawn
-        if (w.getBlockAt(px, py, pz).getType() == Material.AIR) {
-            int r = 12;
-            for (int x = px - r; x <= px + r; x++) {
-                for (int z = pz - r; z <= pz + r; z++) {
-                    boolean edge = (x == px - r || x == px + r || z == pz - r || z == pz + r);
-                    w.getBlockAt(x, py, z).setType(edge ? Material.SMOOTH_QUARTZ : Material.POLISHED_DEEPSLATE, false);
-                    for (int y = py + 1; y <= py + 6; y++) {
-                        w.getBlockAt(x, y, z).setType(edge ? Material.LIGHT_BLUE_STAINED_GLASS : Material.AIR, false);
+        int r = switch (map.getMode()) {
+            case "SURVIVAL_GAMES", "BATTLE_ROYALE" -> 26;
+            case "END_WAR", "KING_OF_HILL" -> 16;
+            case "SUMO" -> 8;
+            default -> 14;
+        };
+
+        Material floorMat = switch (map.getMode()) {
+            case "END_WAR" -> Material.END_STONE_BRICKS;
+            case "SURVIVAL_GAMES", "BATTLE_ROYALE" -> Material.GRASS_BLOCK;
+            case "KING_OF_HILL" -> Material.STONE_BRICKS;
+            default -> Material.POLISHED_DEEPSLATE;
+        };
+        Material borderMat = "END_WAR".equals(map.getMode()) ? Material.OBSIDIAN : Material.SMOOTH_QUARTZ;
+
+        // Build base platform if primary spawn is over air
+        Location primary = map.getPrimarySpawn();
+        if (w.getBlockAt(primary.getBlockX(), primary.getBlockY() - 1, primary.getBlockZ()).getType() == Material.AIR) {
+            for (int x = cx - r; x <= cx + r; x++) {
+                for (int z = cz - r; z <= cz + r; z++) {
+                    boolean edge = (x == cx - r || x == cx + r || z == cz - r || z == cz + r);
+                    w.getBlockAt(x, cy, z).setType(edge ? borderMat : floorMat, false);
+                    if (!"SUMO".equals(map.getMode())) {
+                        for (int y = cy + 1; y <= cy + 6; y++) {
+                            w.getBlockAt(x, y, z).setType(edge ? Material.CYAN_STAINED_GLASS : Material.AIR, false);
+                        }
+                    }
+                }
+            }
+            // Guarantee solid pads under every declared spawn
+            for (Location sp : map.getSpawns()) {
+                int sx = sp.getBlockX(), sy = sp.getBlockY() - 1, sz = sp.getBlockZ();
+                for (int x = sx - 1; x <= sx + 1; x++) {
+                    for (int z = sz - 1; z <= sz + 1; z++) {
+                        w.getBlockAt(x, sy, z).setType(Material.SMOOTH_QUARTZ, false);
                     }
                 }
             }
