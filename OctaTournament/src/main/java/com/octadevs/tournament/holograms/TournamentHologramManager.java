@@ -69,6 +69,10 @@ public class TournamentHologramManager {
     }
 
     public void updateLeaderboardHologram(List<PlayerStats> allStats) {
+        updateLeaderboardHologram(allStats, null);
+    }
+
+    public void updateLeaderboardHologram(List<PlayerStats> allStats, String prizePoolSummary) {
         if (!useDecentHolograms) return;
         Location loc = config.getLocation("leaderboard_hologram");
         List<PlayerStats> sorted = new ArrayList<>(allStats);
@@ -76,7 +80,10 @@ public class TournamentHologramManager {
                 .thenComparingInt(PlayerStats::getBestStreak).reversed());
 
         List<String> lines = new ArrayList<>();
-        lines.add("&6&l🏆 ALL-TIME LEADERBOARD 🏆");
+        lines.add("&6&l🏆 CHAMPION'S HALL & LEADERBOARD 🏆");
+        if (prizePoolSummary != null && !prizePoolSummary.isBlank()) {
+            lines.add("&ePrize Pool: &b&l" + prizePoolSummary);
+        }
         lines.add("");
         if (sorted.isEmpty()) {
             lines.add("&7No combat stats recorded yet.");
