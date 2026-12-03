@@ -9,9 +9,9 @@ maps:
     world: world
     min_players: 2
     max_players: 50
-    spawns: ["200.5,122,200.5,0,0"]
-    region: { min: "185,115,185", max: "215,150,215" }
-    features: { theme: "quartz_spiral", finish_plate: "200,136,210" }
+    spawns: ["0.5,125,30.5,0,0"]
+    region: { min: "-14,119,28", max: "15,138,57" }
+    features: { theme: "22x22_course", finish_plate: "0,136,49" }
 
   nether_run:
     mode: PARKOUR

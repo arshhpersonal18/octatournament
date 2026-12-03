@@ -181,7 +181,19 @@ time set noon
 # Teleport any online players up to the new Sky Lobby
 tp @a 0.5 121.0 0.5
 
-# Mark v2 sky lobby as built
-data modify storage octadevs:lobby built_v2 set value 1b
+# === CHAMPION'S HALL PODIUM (North-West at -7, 121, -6) ===
+fill -9 121 -8 -6 121 -5 gold_block
+fill -8 121 -7 -7 121 -6 diamond_block
+setblock -9 122 -8 sea_lantern
+setblock -6 122 -8 sea_lantern
+setblock -9 122 -5 sea_lantern
+setblock -6 122 -5 sea_lantern
 
-say §b§l⭐ OctaDevs TOURNAMENTS Sky Lobby built at Y=121! ⭐
+# === CENTRAL REGISTRATION NPC DAIS (0, 121, -6) ===
+fill -1 120 -7 1 120 -5 gold_block
+setblock 0 120 -6 beacon
+
+# Mark v3 sky lobby as built
+data modify storage octadevs:lobby built_v3 set value 1b
+
+say §b§l★ OCTA TOURNAMENT Sky Lobby v3 built! (tournament.octadevs.fun) ★

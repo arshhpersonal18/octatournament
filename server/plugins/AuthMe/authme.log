@@ -350,3 +350,32 @@
 
 [12-03 21:05:54]: [FINE] Arshh6769 logged in 127.164.205.236
 [12-03 21:16:47]: [INFO] AuthMe 6.0.1-b2770 disabled!
+[12-03 21:24:55]: [INFO] SQLite Setup finished
+[12-03 21:24:55]: [INFO] Hooked into LuckPerms!
+[12-03 21:24:55]: [INFO] Hooked successfully into Essentials
+[12-03 21:24:55]: [WARN] WARNING! The protectInventory feature requires PacketEvents! Disabling it...
+[12-03 21:24:56]: [INFO] AuthMe 6.0.1 build n.2770 successfully enabled!
+[12-03 21:24:58]: [INFO] Downloading GEO IP database, because the old database is older than 30 days or doesn't exist
+[12-03 21:24:58]: [WARN] No MaxMind credentials found in the configuration file! GeoIp protections will be disabled.
+[12-03 21:24:58]: [INFO] There is no newer GEO IP database uploaded to MaxMind. Using the old one for now.
+[12-03 21:24:58]: [WARN] Could not download GeoLiteAPI database [FileNotFoundException]: plugins\AuthMe\GeoLite2-Country.mmdb (The system cannot find the file specified)
+[12-03 21:24:58]: java.io.FileNotFoundException: plugins\AuthMe\GeoLite2-Country.mmdb (The system cannot find the file specified)
+	at java.base/java.io.RandomAccessFile.open0(Native Method)
+	at java.base/java.io.RandomAccessFile.open(RandomAccessFile.java:356)
+	at java.base/java.io.RandomAccessFile.<init>(RandomAccessFile.java:273)
+	at java.base/java.io.RandomAccessFile.<init>(RandomAccessFile.java:223)
+	at com.maxmind.db.BufferHolder.<init>(BufferHolder.java:19)
+	at com.maxmind.db.Reader.<init>(Reader.java:119)
+	at com.maxmind.geoip2.DatabaseReader.<init>(DatabaseReader.java:106)
+	at com.maxmind.geoip2.DatabaseReader$Builder.build(DatabaseReader.java:238)
+	at AuthMe-6.0.1-Spigot-Legacy.jar//fr.xephi.authme.service.GeoIpService.startReading(GeoIpService.java:183)
+	at AuthMe-6.0.1-Spigot-Legacy.jar//fr.xephi.authme.service.GeoIpService.updateDatabase(GeoIpService.java:150)
+	at org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:86)
+	at org.bukkit.craftbukkit.scheduler.CraftAsyncTask.run(CraftAsyncTask.java:57)
+	at com.destroystokyo.paper.ServerSchedulerReportingWrapper.run(ServerSchedulerReportingWrapper.java:22)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+[12-03 21:25:42]: [FINE] Arshh6769 logged in 127.164.205.236
+[12-03 21:34:54]: [INFO] AuthMe 6.0.1-b2770 disabled!

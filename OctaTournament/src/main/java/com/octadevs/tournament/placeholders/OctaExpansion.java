@@ -3,6 +3,7 @@ package com.octadevs.tournament.placeholders;
 import com.octadevs.tournament.OctaTournamentPlugin;
 import com.octadevs.tournament.matches.Match;
 import com.octadevs.tournament.rounds.RoundConfig;
+import com.octadevs.tournament.tournament.PlayerStats;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -24,7 +25,7 @@ public class OctaExpansion extends PlaceholderExpansion {
     public String getAuthor() { return "OctaDevs"; }
 
     @Override
-    public String getVersion() { return "2.0.0"; }
+    public String getVersion() { return "2.1.0"; }
 
     @Override
     public boolean persist() { return true; }
@@ -36,7 +37,10 @@ public class OctaExpansion extends PlaceholderExpansion {
         }
         if (params.equalsIgnoreCase("next_round")) {
             RoundConfig next = plugin.getRoundManager().getNextRoundConfig();
-            return next != null ? next.mode() : "NONE";
+            return next != null ? next.mode() : "FINAL";
+        }
+        if (params.equalsIgnoreCase("registered")) {
+            return String.valueOf(plugin.getTournamentManager().getRegisteredCount());
         }
         if (params.equalsIgnoreCase("p1_health") || params.equalsIgnoreCase("p2_health")) {
             List<Match> matches = plugin.getMatchManager().getActiveMatches();
@@ -45,11 +49,21 @@ public class OctaExpansion extends PlaceholderExpansion {
             Player target = Bukkit.getPlayer(params.equalsIgnoreCase("p1_health") ? m.getPlayer1() : m.getPlayer2());
             return target != null ? String.valueOf((int) Math.ceil(target.getHealth())) : "0";
         }
-        if (params.equalsIgnoreCase("tokens") && player != null) {
-            return String.valueOf(plugin.getBettingManager().getBalance(player.getUniqueId()));
-        }
         if (params.equalsIgnoreCase("prize_pool")) {
             return plugin.getPrizeManager().getPrizePoolSummary();
+        }
+        if (player != null) {
+            if (params.equalsIgnoreCase("tokens")) {
+                return String.valueOf(plugin.getBettingManager().getBalance(player.getUniqueId()));
+            }
+            PlayerStats stats = plugin.getTournamentManager().getOrCreateStats(
+                    player.getUniqueId(), player.getName() != null ? player.getName() : "Player");
+            if (params.equalsIgnoreCase("kills")) return String.valueOf(stats.getKills());
+            if (params.equalsIgnoreCase("deaths")) return String.valueOf(stats.getDeaths());
+            if (params.equalsIgnoreCase("streak")) return String.valueOf(stats.getBestStreak());
+            if (params.equalsIgnoreCase("role")) {
+                return plugin.getTournamentManager().isHost(player.getUniqueId()) ? "&aHOST" : "&bPLAYER";
+            }
         }
         return null;
     }

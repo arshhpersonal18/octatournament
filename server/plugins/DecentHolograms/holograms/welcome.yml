@@ -1,4 +1,4 @@
-location: world:0.5:125.0:5.5
+location: world:0.5:125.6:5.5
 enabled: true
 display-range: 48
 update-range: 48
@@ -7,22 +7,20 @@ facing: 0.0
 down-origin: false
 pages:
 - lines:
-  - content: '&b&l⭐ OCTA TOURNAMENT ⭐'
+  - content: '#ICON: NETHER_STAR'
+    height: 0.4
+  - content: '&b&l★ &f&lOCTA TOURNAMENT &b&l★'
     height: 0.32
-  - content: ''
-    height: 0.2
-  - content: '&e&l50-Player Competitive Tournament'
+  - content: '&8&m----------------------------'
+    height: 0.22
+  - content: '&e50-Player 7-Round Championship'
     height: 0.3
-  - content: '&71. Phase 1: &fParkour Qualification'
+  - content: '&a▸ &fOnline: &b%server_online% &8| &fJoined: &a%octa_registered%&7/&f50'
     height: 0.3
-  - content: '&72. Phase 2: &f1v1 Netherite PvP'
+  - content: '&6▸ &fPrizes: &b%octa_prize_pool% &7+ &6VIP'
     height: 0.3
-  - content: '&73. Phase 3: &fBest-of-3 Grand Final'
+  - content: '&e▸ &fWalk &bNorth &fto register at the NPC!'
     height: 0.3
-  - content: ''
-    height: 0.2
-  - content: '&6&lPRIZE: &a&lVIP RANK &7on &bplay.octadevs.fun'
-    height: 0.3
-  - content: '&eWalk North to the &bOCTA TOURNAMENT &eNPC to join!'
+  - content: '&btournament.octadevs.fun'
     height: 0.3
   actions: {}

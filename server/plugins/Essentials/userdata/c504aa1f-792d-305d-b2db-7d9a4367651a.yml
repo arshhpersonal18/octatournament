@@ -5,7 +5,7 @@ flymode: false
 muted: false
 jailed: false
 ip-address: 127.164.205.236
-afk: true
+afk: false
 socialspy: false
 npc: false
 powertoolsenabled: true
@@ -17,8 +17,8 @@ timestamps:
   mute: 0
   jail: 0
   onlinejail: 0
-  logout: 1796312807470
-  login: 1796312136667
+  logout: 1796313895093
+  login: 1796313320340
 money: '0'
 last-account-name: Arshh6769
 lastlocation:

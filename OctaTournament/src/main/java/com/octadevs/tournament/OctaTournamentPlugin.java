@@ -38,6 +38,7 @@ import java.util.ArrayList;
 
 public class OctaTournamentPlugin extends JavaPlugin {
     private ConfigManager configManager;
+    private ArenaManager arenaManager;
     private SQLiteStorage storage;
     private TournamentManager tournamentManager;
     private KitManager kitManager;
@@ -59,7 +60,7 @@ public class OctaTournamentPlugin extends JavaPlugin {
         this.storage = new SQLiteStorage(this);
         this.storage.init();
 
-        ArenaManager arenaManager = new ArenaManager(configManager);
+        this.arenaManager = new ArenaManager(configManager);
         TournamentNpcManager npcManager = new TournamentNpcManager(this, configManager);
         TournamentHologramManager hologramManager = new TournamentHologramManager(this, configManager);
         this.kitManager = new KitManager(configManager);
@@ -126,7 +127,7 @@ public class OctaTournamentPlugin extends JavaPlugin {
 
         // Listeners
         PluginManager pm = getServer().getPluginManager();
-        pm.registerEvents(new NpcListener(npcManager, tournamentManager), this);
+        pm.registerEvents(new NpcListener(this, npcManager, tournamentManager), this);
         pm.registerEvents(new ParkourListener(arenaManager, phase1, tournamentManager), this);
         pm.registerEvents(new MatchListener(configManager, matchManager, phase3, tournamentManager), this);
         pm.registerEvents(new SecurityListener(configManager, matchManager, tournamentManager), this);
@@ -175,6 +176,7 @@ public class OctaTournamentPlugin extends JavaPlugin {
     }
 
     public ConfigManager getConfigManager() { return configManager; }
+    public ArenaManager getArenaManager() { return arenaManager; }
     public TournamentManager getTournamentManager() { return tournamentManager; }
     public KitManager getKitManager() { return kitManager; }
     public MatchManager getMatchManager() { return matchManager; }

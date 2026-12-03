@@ -6,7 +6,7 @@ enabled: true
 minimum_rounds: 5
 
 voting:
-  enabled: true
+  enabled: false
   duration_seconds: 30
 
 betting:
@@ -30,7 +30,7 @@ rounds:
   1:
     mode: PARKOUR
     duration: 300
-    maps: [spiral, nether_run]
+    maps: [spiral]
     scoring: TIME
     best_of: 1
   2:

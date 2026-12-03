@@ -8,7 +8,6 @@ import com.octadevs.tournament.utilities.SoundUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.Action;
@@ -33,22 +32,17 @@ public class ParkourMode extends AbstractArenaGameMode {
     @Override
     protected void onModeStart(ArenaMap arena, List<Player> participants) {
         finishedPlayers.clear();
-        Location spawn = arena.getPrimarySpawn();
-        World w = spawn.getWorld();
-        finishPlate = plugin.getMapManager().parseLocation(arena.getWorldName(), arena.getStringFeature("finish_plate", null));
-        if (w != null && finishPlate == null) {
-            finishPlate = spawn.clone().add(0, 8, 12);
-        }
-        if (w != null && finishPlate != null) {
-            // Ensure a simple parkour bridge & finish plate exists on the map
-            int sx = spawn.getBlockX(), sy = spawn.getBlockY() - 1, sz = spawn.getBlockZ();
-            for (int i = 1; i <= 4; i++) {
-                w.getBlockAt(sx, sy + i, sz + (i * 3)).setType(Material.QUARTZ_BLOCK, false);
+        // Use the proven, completable 22x22 ParkourArenaBuilder course
+        plugin.getArenaManager().buildParkourArena();
+        Location parkourSpawn = plugin.getConfigManager().getLocation("parkour_spawn");
+        finishPlate = plugin.getArenaManager().getParkourFinishPlate();
+
+        for (Player p : participants) {
+            if (p != null && p.isOnline()) {
+                p.teleport(parkourSpawn);
             }
-            finishPlate.clone().add(0, -1, 0).getBlock().setType(Material.GOLD_BLOCK, false);
-            finishPlate.getBlock().setType(Material.LIGHT_WEIGHTED_PRESSURE_PLATE, false);
         }
-        MessageUtil.broadcast("&b&lPARKOUR! &fReach the &6Gold Pressure Plate &ffirst for maximum points!");
+        MessageUtil.broadcast("&b&lPARKOUR! &fClimb the 22x22 course & step on the &6Gold Finish Plate&f!");
     }
 
     @EventHandler
@@ -56,7 +50,7 @@ public class ParkourMode extends AbstractArenaGameMode {
         if (!running || event.getAction() != Action.PHYSICAL || event.getClickedBlock() == null) return;
         if (!activeParticipants.contains(event.getPlayer().getUniqueId())) return;
         if (event.getClickedBlock().getType() != Material.LIGHT_WEIGHTED_PRESSURE_PLATE) return;
-        if (finishPlate != null && event.getClickedBlock().getLocation().distanceSquared(finishPlate) > 9) return;
+        if (finishPlate != null && event.getClickedBlock().getLocation().distanceSquared(finishPlate) > 4) return;
 
         Player p = event.getPlayer();
         if (!finishedPlayers.add(p.getUniqueId())) return;
