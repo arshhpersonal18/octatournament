@@ -1,0 +1,21 @@
+# ============================================
+#   OCTA TOURNAMENT - Cosmetics Configuration
+# ============================================
+
+enabled: true
+
+cosmetics:
+  particles:
+    champion_particles:
+      name: "&6Champion Aura"
+      particle: "TOTEM_OF_UNDYING"
+    runnerup_particles:
+      name: "&bRunner-Up Sparkles"
+      particle: "END_ROD"
+  kill_messages:
+    default: "&c%victim% &7was eliminated by &e%killer%&7!"
+    lightning: "&e%killer% &6struck down &c%victim% &6with thunder!"
+  tags:
+    champion: "&6&l[CHAMP] &r"
+    second: "&b&l[2ND] &r"
+    third: "&e&l[3RD] &r"

@@ -125,7 +125,16 @@ OctaTournament/
 
 ---
 
-## 6. Troubleshooting
+## 6. v2 "Push All Limits" Expansion
+- **6-Round Configurable Rotation (`rounds.yml`)**: `PARKOUR` -> `SPLEEF` -> `SURVIVAL_GAMES` -> `DUEL_BRACKET (Bo3)` -> `KING_OF_HILL` -> `END_WAR`
+- **13 Gamemodes (`gamemodes/`)**: See [docs/gamemodes.md](docs/gamemodes.md)
+- **13 Maps (`maps.yml`)**: See [docs/maps.md](docs/maps.md)
+- **Robux Prize System (`prizes.yml`)**: `200 / 100 / 50 Robux` + CSV export (`payouts/*.csv`) + optional Discord webhook — see [docs/prizes.md](docs/prizes.md)
+- **Commands & Spectator HUD**: `/tournament ...`, `/tc <msg>`, `%octa_*%` PlaceholderAPI expansion — see [docs/commands.md](docs/commands.md)
+- **Optional Plugin Integrations**: See [docs/integrations.md](docs/integrations.md)
+- **Testing**: See [TESTING.md](TESTING.md)
+
+## 7. Troubleshooting
 
 * **Holograms not showing:** Ensure `DecentHolograms-2.8.17.jar` is enabled in `/plugins`.
 * **OP not working:** Check `enable-ops: true` in `plugins/LuckPerms/config.yml`.

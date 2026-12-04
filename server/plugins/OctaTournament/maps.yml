@@ -1,0 +1,122 @@
+# ============================================
+#   OCTA TOURNAMENT - Map Pool Configuration
+#   12+ Tournament Maps + Free-For-All Challenge
+# ============================================
+
+maps:
+  spiral:
+    mode: PARKOUR
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["0.5,125,30.5,0,0"]
+    region: { min: "-14,119,28", max: "15,138,57" }
+    features: { theme: "22x22_course", finish_plate: "0,136,49" }
+
+  nether_run:
+    mode: PARKOUR
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["260.5,122,200.5,0,0"]
+    region: { min: "245,115,185", max: "275,150,215" }
+    features: { theme: "nether_brick", finish_plate: "260,136,210" }
+
+  ice_arena:
+    mode: SPLEEF
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["320.5,126,200.5,0,0", "336.5,126,200.5,180,0"]
+    region: { min: "305,110,185", max: "350,140,215" }
+    features: { layered_floor: 3, material: "SNOW_BLOCK" }
+
+  lava_pit:
+    mode: SPLEEF
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["380.5,126,200.5,0,0", "396.5,126,200.5,180,0"]
+    region: { min: "365,110,185", max: "410,140,215" }
+    features: { layered_floor: 2, material: "SNOW_BLOCK", hazard: "LAVA" }
+
+  forest_ruins:
+    mode: SURVIVAL_GAMES
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["500.5,121,200.5,0,0", "515.5,121,215.5,90,0", "485.5,121,215.5,-90,0", "500.5,121,230.5,180,0"]
+    region: { min: "450,115,150", max: "550,150,250" }
+    features: { chest_spawns: 32, border_shrink: true, border_size: 90 }
+
+  desert_outpost:
+    mode: SURVIVAL_GAMES
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["650.5,121,200.5,0,0", "665.5,121,215.5,90,0", "635.5,121,215.5,-90,0", "650.5,121,230.5,180,0"]
+    region: { min: "600,115,150", max: "700,150,250" }
+    features: { chest_spawns: 32, border_shrink: true, border_size: 90 }
+
+  colosseum:
+    mode: DUEL_BRACKET
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["192.5,121,300.5,-90,0", "208.5,121,300.5,90,0"]
+    region: { min: "185,115,285", max: "215,140,315" }
+    features: { theme: "sandstone_colosseum" }
+
+  sky_platform:
+    mode: SUMO
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["256.5,125,300.5,-90,0", "264.5,125,300.5,90,0"]
+    region: { min: "248,115,288", max: "272,140,312" }
+    features: { platform_radius: 6, eliminate_y: 118 }
+
+  temple:
+    mode: KING_OF_HILL
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["320.5,121,288.5,0,0", "320.5,121,312.5,180,0"]
+    region: { min: "305,115,285", max: "335,140,315" }
+    features: { hill_center: "320.5,121,300.5", hill_radius: 4 }
+
+  volcano:
+    mode: KING_OF_HILL
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["380.5,121,288.5,0,0", "380.5,121,312.5,180,0"]
+    region: { min: "365,115,285", max: "395,140,315" }
+    features: { hill_center: "380.5,121,300.5", hill_radius: 4 }
+
+  end_citadel:
+    mode: END_WAR
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["440.5,121,288.5,0,0", "440.5,121,312.5,180,0"]
+    region: { min: "420,115,280", max: "460,145,320" }
+    features: { dragon_egg: true, crystals: 4, egg_location: "440,122,300" }
+
+  block_party_grid:
+    mode: BLOCK_PARTY
+    world: world
+    min_players: 2
+    max_players: 50
+    spawns: ["500.5,122,300.5,0,0"]
+    region: { min: "488,115,288", max: "512,135,312" }
+    features: { grid_radius: 10, eliminate_y: 117 }
+
+  free_for_all:
+    mode: DUEL_BRACKET
+    world: world
+    min_players: 2
+    max_players: 20
+    spawns: ["130.5,121,200.5,-90,0", "146.5,121,200.5,90,0"]
+    region: { min: "124,115,188", max: "152,138,212" }
+    features: { informal_duel: true }

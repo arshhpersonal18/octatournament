@@ -1,0 +1,25 @@
+# ============================================
+#   OCTA TOURNAMENT - Daily & Weekly Objectives
+# ============================================
+
+enabled: true
+
+objectives:
+  win_3_duels:
+    name: "&eDuelist"
+    description: "Win 3 duels or challenges"
+    type: WINS
+    target: 3
+    reward_tokens: 150
+  play_3_rounds:
+    name: "&bCompetitor"
+    description: "Complete 3 tournament rounds"
+    type: ROUNDS_PLAYED
+    target: 3
+    reward_tokens: 100
+  get_5_kills:
+    name: "&cSlayer"
+    description: "Score 5 eliminations across modes"
+    type: KILLS
+    target: 5
+    reward_tokens: 120

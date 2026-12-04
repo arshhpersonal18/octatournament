@@ -17,8 +17,8 @@ timestamps:
   mute: 0
   jail: 0
   onlinejail: 0
-  logout: 1796140683916
-  login: 1796138322203
+  logout: 1796315386296
+  login: 1796315550977
 money: '0'
 last-account-name: Arshh6769
 lastlocation:
@@ -32,8 +32,8 @@ lastlocation:
 logoutlocation:
   world: 8ac5d738-81d9-48be-b57a-7ec193e22ab5
   world-name: world
-  x: -15.481320354515912
-  y: 122.80868704277303
-  z: 8.657471314979869
-  yaw: 0.291900634765625
-  pitch: 22.538114547729492
+  x: 0.5
+  y: 121.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0

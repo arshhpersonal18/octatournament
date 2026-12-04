@@ -38,3 +38,25 @@ expansions:
       medium: '&e'
       high: '&c'
       low: '&a'
+  vault:
+    formatting:
+      thousands: k
+      millions: M
+      billions: B
+      trillions: T
+      quadrillions: Q
+  server:
+    server_name: A Minecraft Server
+    time:
+      locale: en-IN
+      zone: Asia/Calcutta
+      suffix:
+        week: w
+        day: d
+        hour: h
+        minute: m
+        second: s
+    tps_color:
+      high: '&a'
+      medium: '&e'
+      low: '&c'

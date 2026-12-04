@@ -17,15 +17,23 @@ timestamps:
   mute: 0
   jail: 0
   onlinejail: 0
-  logout: 0
-  login: 1796207120896
+  logout: 1796208404799
+  login: 1796208388728
 money: '0'
 last-account-name: AKSHANSH1010
 lastlocation:
   world: 8ac5d738-81d9-48be-b57a-7ec193e22ab5
   world-name: world
-  x: -4.699999988079071
+  x: -45.17610126759834
+  y: 42.090014191393436
+  z: 21.892457650725785
+  yaw: 119.29415893554688
+  pitch: 47.39191818237305
+logoutlocation:
+  world: 8ac5d738-81d9-48be-b57a-7ec193e22ab5
+  world-name: world
+  x: 0.5
   y: 121.0
-  z: 38.10887986171437
-  yaw: -55.4998779296875
-  pitch: -36.00000762939453
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
