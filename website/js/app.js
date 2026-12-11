@@ -9,28 +9,22 @@
   const SERVER_IP = 'tournament.octadevs.fun';
   const EVENT_ISO = '2026-12-14T10:00:00+05:30';
 
-  /* --------------------------------------------------------------------------
-     1. Word-by-Word Manifesto Setup
-     -------------------------------------------------------------------------- */
   const manifestoEl = document.querySelector('[data-word-reveal]');
   let manifestoWords = [];
   if (manifestoEl) {
     const raw = manifestoEl.textContent.trim();
     manifestoEl.setAttribute('aria-label', raw);
     manifestoEl.textContent = '';
-    manifestoWords = raw.split(/\s+/).map((w) => {
+    manifestoWords = raw.split(/\s+/).map((word) => {
       const span = document.createElement('span');
       span.className = 'm-word';
       span.setAttribute('aria-hidden', 'true');
-      span.textContent = w;
+      span.textContent = word;
       manifestoEl.append(span, document.createTextNode(' '));
       return span;
     });
   }
 
-  /* --------------------------------------------------------------------------
-     2. Single rAF Scroll Engine (--scroll-p, Horizontal Track, Manifesto)
-     -------------------------------------------------------------------------- */
   const state = { target: window.scrollY, smooth: window.scrollY, max: 1 };
   const header = document.querySelector('[data-header]');
   const pinSection = document.querySelector('.rounds-section[data-pin]');
@@ -75,10 +69,9 @@
 
   function updateSteps() {
     if (!stepItems.length) return;
-    const mid = window.innerHeight * 0.62;
+    const mid = window.innerHeight * 0.65;
     stepItems.forEach((item) => {
-      const r = item.getBoundingClientRect();
-      if (r.top < mid) item.classList.add('active');
+      if (item.getBoundingClientRect().top < mid) item.classList.add('active');
     });
   }
 
@@ -98,22 +91,18 @@
   if (!reduced) {
     requestAnimationFrame(rafLoop);
   } else {
-    root.style.setProperty('--scroll-p', '0');
     window.addEventListener('scroll', () => {
       if (header) header.classList.toggle('scrolled', window.scrollY > 24);
     }, { passive: true });
   }
 
-  /* --------------------------------------------------------------------------
-     3. IntersectionObserver Reveals & Animated Counters
-     -------------------------------------------------------------------------- */
   const revealObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('in');
       revealObserver.unobserve(entry.target);
     }
-  }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
 
   document.querySelectorAll('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
@@ -128,7 +117,7 @@
         el.textContent = Math.round(target).toLocaleString();
         continue;
       }
-      const dur = 1200;
+      const dur = 1100;
       const t0 = performance.now();
       const tick = (now) => {
         const k = Math.min(1, (now - t0) / dur);
@@ -138,15 +127,12 @@
       };
       requestAnimationFrame(tick);
     }
-  }, { threshold: 0.55 });
+  }, { threshold: 0.5 });
 
   document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
 
-  /* Active Nav Highlight */
   const navLinks = [...document.querySelectorAll('.nav-link')];
-  const sections = navLinks
-    .map((a) => document.querySelector(a.getAttribute('href')))
-    .filter(Boolean);
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
   const navObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -158,18 +144,12 @@
 
   sections.forEach((s) => navObserver.observe(s));
 
-  /* --------------------------------------------------------------------------
-     4. Live Countdown to 14/12/26 10:00 AM
-     -------------------------------------------------------------------------- */
   const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
   const cdMins = document.getElementById('cd-mins');
   const cdSecs = document.getElementById('cd-secs');
   const targetTime = new Date(EVENT_ISO).getTime();
-
-  function pad(n) {
-    return String(Math.max(0, n)).padStart(2, '0');
-  }
+  const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
 
   function updateCountdown() {
     if (!cdDays) return;
@@ -183,23 +163,15 @@
       if (tag) tag.textContent = 'TOURNAMENT LIVE NOW';
       return;
     }
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const mins = Math.floor((diff % 3600000) / 60000);
-    const secs = Math.floor((diff % 60000) / 1000);
-
-    cdDays.textContent = pad(days);
-    cdHours.textContent = pad(hours);
-    cdMins.textContent = pad(mins);
-    cdSecs.textContent = pad(secs);
+    cdDays.textContent = pad(Math.floor(diff / 86400000));
+    cdHours.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    cdMins.textContent = pad(Math.floor((diff % 3600000) / 60000));
+    cdSecs.textContent = pad(Math.floor((diff % 60000) / 1000));
   }
 
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  /* --------------------------------------------------------------------------
-     5. Clipboard Copy & Toast Feedback
-     -------------------------------------------------------------------------- */
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toast-msg');
   let toastTimer = null;
@@ -212,14 +184,14 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.classList.remove('show');
-      setTimeout(() => { toast.hidden = true; }, 220);
-    }, 2400);
+      setTimeout(() => { toast.hidden = true; }, 200);
+    }, 2200);
   }
 
   async function copyText(text, label) {
-    try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(text);
-    } catch {
+    } else {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -233,9 +205,7 @@
   }
 
   document.querySelectorAll('[data-copy-ip]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      copyText(SERVER_IP, `Copied IP: ${SERVER_IP}`);
-    });
+    btn.addEventListener('click', () => copyText(SERVER_IP, `Copied IP: ${SERVER_IP}`));
   });
 
   document.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
@@ -245,86 +215,26 @@
     });
   });
 
-  /* --------------------------------------------------------------------------
-     6. Magnetic Buttons & Cursor Glow (Desktop Fine-Pointer Only)
-     -------------------------------------------------------------------------- */
   if (!touch && !reduced) {
     document.querySelectorAll('[data-magnetic]').forEach((btn) => {
       btn.addEventListener('mousemove', (e) => {
         const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.25;
+        const x = (e.clientX - r.left - r.width / 2) * 0.22;
+        const y = (e.clientY - r.top - r.height / 2) * 0.22;
         btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
     });
-
-    const glow = document.querySelector('.cursor-glow');
-    if (glow) {
-      let gx = -500, gy = -500;
-      window.addEventListener('mousemove', (e) => {
-        gx = e.clientX;
-        gy = e.clientY;
-        glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      }, { passive: true });
-    }
   }
 
-  /* --------------------------------------------------------------------------
-     7. Round Detail Modal
-     -------------------------------------------------------------------------- */
   const ROUND_DETAILS = {
-    1: {
-      badge: 'ROUND 01 • TIME TRIAL',
-      title: 'Parkour Qualification',
-      desc: 'All 50 participants race across custom parkour courses. Falling drops you into a safe retry pit—climb back up and finish before the round timer expires to qualify.',
-      scoring: 'COMPLETION TIME',
-      maps: 'Spiral, Nether Run'
-    },
-    2: {
-      badge: 'ROUND 02 • SURVIVAL',
-      title: 'Spleef',
-      desc: 'Equipped with efficiency shovels and snowballs, destroy blocks beneath opponents across multi-layered collapsing floors. Last players standing earn top points.',
-      scoring: 'SURVIVAL ORDER',
-      maps: 'Ice Arena, Lava Pit'
-    },
-    3: {
-      badge: 'ROUND 03 • REFLEX',
-      title: 'Block Party',
-      desc: 'Watch the color cue in your hotbar and chat, then sprint onto the matching floor tile before the rest of the grid disappears beneath your feet.',
-      scoring: 'LAST STANDING',
-      maps: 'Block Party Grid'
-    },
-    4: {
-      badge: 'ROUND 04 • LAST STANDING',
-      title: 'Survival Games',
-      desc: 'Loot scattered supply chests across sprawling arenas while a shrinking world border forces high-stakes encounters.',
-      scoring: 'PLACEMENT + KILLS',
-      maps: 'Forest Ruins, Desert Outpost'
-    },
-    5: {
-      badge: 'ROUND 05 • POINTS CONTROL',
-      title: 'King of the Hill',
-      desc: 'Fight for control of the elevated capture zone. Holding the hill ticks points every second—defend your position until the timer runs out.',
-      scoring: 'CAPTURE POINTS',
-      maps: 'Temple, Volcano'
-    },
-    6: {
-      badge: 'ROUND 06 • 1V1 NETHERITE',
-      title: 'Duel Bracket',
-      desc: 'Equal Netherite armor, swords, golden apples, and shields across parallel arenas. Odd player counts trigger a fair, one-time random BYE system.',
-      scoring: '1V1 ELIMINATION',
-      maps: 'Colosseum, Sky Platform'
-    },
-    7: {
-      badge: 'ROUND 07 • GRAND FINAL',
-      title: 'End War',
-      desc: 'The championship showdown at the End Citadel. Battle over the Dragon Egg objective to decide the official OCTA TOURNAMENT Champion.',
-      scoring: 'OBJECTIVE / BO3',
-      maps: 'End Citadel'
-    }
+    1: { badge: 'ROUND 01 • TIME TRIAL', title: 'Parkour Qualification', desc: 'All 50 participants race across custom parkour courses. Falling drops you into a safe retry pit—climb back up and finish before the round timer expires to qualify.', scoring: 'COMPLETION TIME', maps: 'Spiral, Nether Run' },
+    2: { badge: 'ROUND 02 • SURVIVAL', title: 'Spleef', desc: 'Equipped with efficiency shovels and snowballs, destroy blocks beneath opponents across multi-layered collapsing floors. Last players standing earn top points.', scoring: 'SURVIVAL ORDER', maps: 'Ice Arena, Lava Pit' },
+    3: { badge: 'ROUND 03 • REFLEX', title: 'Block Party', desc: 'Watch the color cue in your hotbar and chat, then sprint onto the matching floor tile before the rest of the grid disappears beneath your feet.', scoring: 'LAST STANDING', maps: 'Block Party Grid' },
+    4: { badge: 'ROUND 04 • LAST STANDING', title: 'Survival Games', desc: 'Loot scattered supply chests across sprawling arenas while a shrinking world border forces high-stakes encounters.', scoring: 'PLACEMENT + KILLS', maps: 'Forest Ruins, Desert Outpost' },
+    5: { badge: 'ROUND 05 • POINTS CONTROL', title: 'King of the Hill', desc: 'Fight for control of the elevated capture zone. Holding the hill ticks points every second—defend your position until the timer runs out.', scoring: 'CAPTURE POINTS', maps: 'Temple, Volcano' },
+    6: { badge: 'ROUND 06 • 1V1 NETHERITE', title: 'Duel Bracket', desc: 'Equal Netherite armor, swords, golden apples, and shields across parallel arenas. Odd player counts trigger a fair, one-time random BYE system.', scoring: '1V1 ELIMINATION', maps: 'Colosseum, Sky Platform' },
+    7: { badge: 'ROUND 07 • GRAND FINAL', title: 'End War', desc: 'The championship showdown at the End Citadel. Battle over the Dragon Egg objective to decide the official OCTA TOURNAMENT Champion.', scoring: 'OBJECTIVE / BO3', maps: 'End Citadel' }
   };
 
   const modal = document.getElementById('round-modal');
@@ -348,7 +258,7 @@
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => modal.classList.add('open'));
-    const closeBtn = modal.querySelector('[data-modal-close].modal-close');
+    const closeBtn = modal.querySelector('.modal-close');
     if (closeBtn) closeBtn.focus();
   }
 
@@ -356,7 +266,7 @@
     if (!modal || modal.hidden) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    setTimeout(() => { modal.hidden = true; }, 220);
+    setTimeout(() => { modal.hidden = true; }, 200);
     if (lastTrigger) lastTrigger.focus();
   }
 
@@ -371,13 +281,8 @@
     });
   });
 
-  document.querySelectorAll('[data-modal-close]').forEach((el) => {
-    el.addEventListener('click', closeModal);
-  });
+  document.querySelectorAll('[data-modal-close]').forEach((el) => el.addEventListener('click', closeModal));
 
-  /* --------------------------------------------------------------------------
-     8. Mobile Drawer
-     -------------------------------------------------------------------------- */
   const drawer = document.getElementById('mobile-drawer');
   const openDrawerBtn = document.querySelector('[data-menu-open]');
 
@@ -399,13 +304,11 @@
       openDrawerBtn.setAttribute('aria-expanded', 'false');
       openDrawerBtn.focus();
     }
-    setTimeout(() => { drawer.hidden = true; }, 280);
+    setTimeout(() => { drawer.hidden = true; }, 260);
   }
 
   if (openDrawerBtn) openDrawerBtn.addEventListener('click', openDrawer);
-  document.querySelectorAll('[data-menu-close]').forEach((el) => {
-    el.addEventListener('click', closeDrawer);
-  });
+  document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', closeDrawer));
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -413,58 +316,4 @@
       closeDrawer();
     }
   });
-
-  /* --------------------------------------------------------------------------
-     9. Hero Particle Canvas (Lightweight, Pauses Off-Screen)
-     -------------------------------------------------------------------------- */
-  const canvas = document.getElementById('hero-canvas');
-  if (canvas && !reduced && !touch) {
-    const ctx = canvas.getContext('2d');
-    const heroEl = document.getElementById('hero');
-    let w = 0, h = 0, heroVisible = true;
-    const particles = Array.from({ length: 34 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: Math.random() * 1.6 + 0.6,
-      vx: (Math.random() - 0.5) * 0.00025,
-      vy: -(Math.random() * 0.00035 + 0.0001),
-      a: Math.random() * 0.45 + 0.15
-    }));
-
-    const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-
-    const heroObserver = new IntersectionObserver((entries) => {
-      heroVisible = entries[0]?.isIntersecting ?? true;
-    }, { threshold: 0.05 });
-    if (heroEl) heroObserver.observe(heroEl);
-
-    function drawParticles() {
-      if (heroVisible) {
-        ctx.clearRect(0, 0, w, h);
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y < -0.02) p.y = 1.02;
-          if (p.x < -0.02) p.x = 1.02;
-          if (p.x > 1.02) p.x = -0.02;
-
-          ctx.beginPath();
-          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(0, 229, 255, ${p.a})`;
-          ctx.fill();
-        }
-      }
-      requestAnimationFrame(drawParticles);
-    }
-    requestAnimationFrame(drawParticles);
-  }
 })();
